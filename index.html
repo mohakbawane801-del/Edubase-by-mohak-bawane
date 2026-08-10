@@ -250,6 +250,14 @@
             background: var(--accent);
             color: white;
         }
+        .nav-links a.guru {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 30px;
+        }
+        .nav-links a.guru:hover {
+            background: #e74c3c;
+        }
 
         .nav-right {
             display: flex;
@@ -718,7 +726,6 @@
     ============================================ -->
     <nav class="navbar">
         <a href="index.html" class="logo">
-            <!-- 🔥 APNA LOGO: logo.png file folder mein daalo 🔥 -->
             <img src="logo.png" alt="EduBase Logo" />
             Edu<span>Base</span>
         </a>
@@ -729,20 +736,15 @@
             <a href="physics.html">⚛️ Physics</a>
             <a href="biology.html">🧬 Biology</a>
             <a href="planner.html">📅 Planner</a>
-            <a href="edushield.html">🛡️ Shield</a>
+            <a href="guru-ai.html" class="guru">🧠 Guru AI</a>
         </div>
 
         <div class="nav-right">
-            <!-- Dark Mode Toggle -->
             <label class="toggle-switch">
                 <input type="checkbox" id="themeToggle" onchange="toggleTheme()" />
                 <span class="slider"></span>
             </label>
-
-            <!-- Profile Avatar -->
             <div class="profile-avatar" id="profileAvatarNav" onclick="openProfile()">?</div>
-
-            <!-- Hamburger -->
             <button class="hamburger" onclick="toggleMobile()">☰</button>
         </div>
 
@@ -753,7 +755,7 @@
             <a href="physics.html">⚛️ Physics</a>
             <a href="biology.html">🧬 Biology</a>
             <a href="planner.html">📅 Planner</a>
-            <a href="edushield.html">🛡️ Shield</a>
+            <a href="guru-ai.html">🧠 Guru AI</a>
         </div>
     </nav>
 
@@ -798,8 +800,8 @@
             <div class="quick-grid">
                 <a href="planner.html"><span>⏰</span> Timer</a>
                 <a href="pyq.html"><span>📝</span> PYQs</a>
-                <a href="edushield.html"><span>🛡️</span> Shield</a>
                 <a href="#"><span>📊</span> Stats</a>
+                <a href="guru-ai.html"><span>🧠</span> Guru AI</a>
             </div>
         </div>
 
