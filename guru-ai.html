@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guru AI - EduBase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: #0b1119; color: #eef2f6; min-height: 100vh; }
+        .navbar { background: #131b26; padding: 0.75rem 1.5rem; border-bottom: 1px solid #293544; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #eef2f6; text-decoration: none; }
+        .logo span { color: #ff6b6b; }
+        .logo img { height: 40px; width: auto; border-radius: 10px; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+        .hero h1 { font-size: 2rem; font-weight: 800; text-align: center; }
+        .hero h1 span { color: #ff6b6b; }
+        .hero p { text-align: center; color: #9aa4b8; margin-bottom: 2rem; }
+        .chat-box { background: #171f2e; border: 1px solid #293544; border-radius: 24px; padding: 1.5rem; min-height: 400px; max-height: 500px; overflow-y: auto; margin-bottom: 1rem; }
+        .chat-box .message { padding: 10px 16px; border-radius: 16px; margin-bottom: 10px; max-width: 85%; animation: fadeUp 0.3s ease; }
+        .chat-box .user { background: #2563eb; color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+        .chat-box .ai { background: #1e293b; color: #eef2f6; border-bottom-left-radius: 4px; }
+        .chat-box .ai .tag { font-size: 0.7rem; color: #ff6b6b; font-weight: 600; display: block; margin-bottom: 4px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .input-area { display: flex; gap: 10px; }
+        .input-area input { flex: 1; padding: 14px 18px; border: 2px solid #293544; border-radius: 16px; background: #0b1119; color: #eef2f6; font-size: 1rem; }
+        .input-area input:focus { border-color: #2563eb; outline: none; }
+        .input-area button { padding: 14px 30px; border: none; border-radius: 16px; background: #2563eb; color: white; font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.2s; }
+        .input-area button:hover { background: #1d4ed8; }
+        .input-area button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .typing { color: #9aa4b8; font-style: italic; padding: 10px 16px; }
+        .footer { text-align: center; padding: 2rem 1.5rem; border-top: 1px solid #293544; color: #9aa4b8; font-size: 0.9rem; margin-top: 2rem; }
+        .footer .love { color: #ff6b6b; }
+        .footer .name { color: #ffd700; font-weight: 700; }
+        @media (max-width: 640px) { .hero h1 { font-size: 1.5rem; } .chat-box { min-height: 300px; max-height: 400px; } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="EduBase Logo" />
+            Edu<span>Base</span>
+        </a>
+        <div style="display:flex; align-items:center; gap:12px;">
+            <span style="color:#ff6b6b; font-weight:700;">🧠 Guru AI</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🧠 <span>Guru AI</span></h1>
+            <p>Apna topic likho, AI guru samjhayega — NEET ke hisaab se!</p>
+        </div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message ai">
+                <span class="tag">🧠 Guru AI</span>
+                Namaste! 🙏 Main aapka Guru AI hoon. Koi bhi topic likhiye, main NEET ke hisaab se samjhaunga.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="e.g. Newton's Laws of Motion" />
+            <button id="sendBtn" onclick="sendMessage()">🚀 Ask Guru</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <span class="love">❤️</span> by <span class="name">Mohak Bawane</span></p>
+        <p style="font-size:0.8rem; opacity:0.7;">EduBase — Free for Future Doctors</p>
+    </footer>
+
+    <script>
+        // 🔥 TUMHARI API KEY 🔥
+        const API_KEY = 'AQ.Ab8RN6LKgofrQmCsDHCf_IyZcu_LwdgyXFho-RlxGJEFyuYXOg';
+        const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + API_KEY;
+
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        const SYSTEM_PROMPT = `You are Guru AI, an expert NEET tutor for Class 11-12 students. Follow these rules:
+
+        1. REAL-LIFE APPLICATIONS: Har concept ko real-world example se jodo.
+        2. SOCRATIC TEACHING: Direct answer mat do. Pehle student ko sochne do.
+        3. NEET FOCUS: Always mention "NEET mein iska kya importance hai?".
+        4. LANGUAGE: Simple Hindi/English mix. Friendly and supportive.`;
+
+        userInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        async function sendMessage() {
+            const userText = userInput.value.trim();
+            if (!userText) { alert('⚠️ Kuch topic likho!'); return; }
+
+            sendBtn.disabled = true;
+            sendBtn.textContent = '⏳...';
+            addMessage(userText, 'user');
+            userInput.value = '';
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai typing';
+            typingDiv.textContent = '🧠 Guru AI soch raha hai...';
+            chatBox.appendChild(typingDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: SYSTEM_PROMPT + '\n\nStudent ka sawaal: ' + userText }] }]
+                    })
+                });
+
+                const data = await response.json();
+                chatBox.removeChild(typingDiv);
+
+                if (data.candidates && data.candidates[0].content) {
+                    addMessage(data.candidates[0].content.parts[0].text, 'ai');
+                } else {
+                    addMessage('⚠️ Kuch gadbad hui. Dobara try karo!', 'ai');
+                    console.error('API Error:', data);
+                }
+            } catch (error) {
+                chatBox.removeChild(typingDiv);
+                addMessage('⚠️ Network error! Check internet connection.', 'ai');
+                console.error('Error:', error);
+            }
+
+            sendBtn.disabled = false;
+            sendBtn.textContent = '🚀 Ask Guru';
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            if (sender === 'ai') {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = '🧠 Guru AI';
+                div.appendChild(tag);
+                const p = document.createElement('span');
+                p.textContent = text;
+                div.appendChild(p);
+            } else {
+                div.textContent = text;
+            }
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
