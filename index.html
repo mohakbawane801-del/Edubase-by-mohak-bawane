@@ -143,26 +143,29 @@
   <!-- STEP 1: DR. DOOM LOADING SCREEN (BEFORE ID CREATION) -->
   <div id="doomLoader">
     <div class="doom-frame max-w-md w-full rounded-[32px] p-6 sm:p-7 bg-slate-950/90 border border-emerald-400/35 text-center space-y-5">
+      <!-- Top EduBase Logo -->
       <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900 border border-indigo-400/35 mx-auto">
         <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-cyan-400 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-sm">⚡</span>
         <span class="font-extrabold tracking-tight text-sm text-white">EduBase <span class="text-cyan-300">PCB</span></span>
       </div>
 
+      <!-- Dr. Doom Image -->
       <div class="relative rounded-2xl overflow-hidden border border-emerald-500/30 bg-slate-900 aspect-video flex items-center justify-center">
         <img
           id="doomPhoto"
-          src="doom.jpg"
+          src="dr%20doom%20ed.jpg"
           alt="Doctor Doom"
           class="w-full h-full object-cover"
-          onerror="this.style.display='none'; document.getElementById('doomFallback').classList.remove('hidden');"
+          onerror="handleDoomImageError(this)"
         />
         <div id="doomFallback" class="hidden flex-col items-center justify-center p-6 text-center">
           <div class="text-4xl mb-2">🛡️</div>
           <div class="text-xs text-emerald-300 font-bold">DR. DOOM</div>
-          <div class="text-[11px] text-slate-400 mt-1">Put <code>doom.jpg</code> in your repo root or set <code>DOOM_IMAGE_URL</code></div>
+          <div class="text-[11px] text-slate-400 mt-1">Upload <code>dr doom ed.jpg</code> or <code>doom.jpg</code> to repo root</div>
         </div>
       </div>
 
+      <!-- Caption Below Image -->
       <div class="space-y-2">
         <div class="text-xl sm:text-2xl font-extrabold tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-200 to-indigo-300">
           EVEN BACKLOG ANSWERS ME
@@ -579,8 +582,22 @@
   </div>
 
   <script>
-    const DOOM_IMAGE_URL = 'doom.jpg'; // Apni Dr. Doom image ko repo mein 'doom.jpg' naam se rakhein ya yahan URL daalein
-    document.getElementById('doomPhoto').src = DOOM_IMAGE_URL;
+    const DOOM_CANDIDATES = [
+      'dr%20doom%20ed.jpg',
+      'doom.jpg'
+    ];
+    let doomCandidateIdx = 0;
+
+    function handleDoomImageError(img) {
+      doomCandidateIdx += 1;
+      if (doomCandidateIdx < DOOM_CANDIDATES.length) {
+        img.src = DOOM_CANDIDATES[doomCandidateIdx];
+      } else {
+        img.style.display = 'none';
+        document.getElementById('doomFallback').classList.remove('hidden');
+        document.getElementById('doomFallback').classList.add('flex');
+      }
+    }
 
     function dismissDoomLoader() {
       const loader = document.getElementById('doomLoader');
