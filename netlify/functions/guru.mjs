@@ -28,8 +28,8 @@ export default async (req) => {
       "You are Guru AI, a clear, accurate Class 11th NEET PCB (Physics, Chemistry, Biology) study mentor. Explain concepts concisely or generate requested practice MCQs with answers:\n\n" +
       prompt.trim();
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -39,10 +39,10 @@ export default async (req) => {
       }
     );
 
-    const data = await res.json();
+    const data = await response.json();
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
-    if (res.ok && text) {
+    if (response.ok && text) {
       return new Response(JSON.stringify({ reply: text }), {
         status: 200,
         headers: { "Content-Type": "application/json" }
@@ -52,7 +52,7 @@ export default async (req) => {
     return new Response(
       JSON.stringify({ error: data?.error?.message || "No response from Gemini API." }),
       {
-        status: res.status || 502,
+        status: response.status || 502,
         headers: { "Content-Type": "application/json" }
       }
     );
