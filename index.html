@@ -16,10 +16,13 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: #070b14;
-      color: #f1f5f9;
+      background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.16), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.13), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 45%),
+                  #060913;
+      color: #f8fafc;
       overflow-x: hidden;
-      transition: background-color 0.45s ease, color 0.45s ease;
+      transition: background 0.45s ease, color 0.45s ease;
     }
 
     .font-style-sans { font-family: var(--font-sans); }
@@ -27,155 +30,150 @@
     .font-style-mono { font-family: var(--font-mono); }
     .mono { font-family: var(--font-mono); }
 
-    .glass {
-      background: rgba(15, 23, 42, 0.74);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.86), rgba(9, 14, 28, 0.78));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.55);
     }
 
     .scene-3d {
-      perspective: 1100px;
+      perspective: 1200px;
     }
 
     .card-3d {
       transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .card-3d:hover {
-      transform: translateY(-5px) rotateX(3deg) rotateY(-3deg);
-      box-shadow: 0 18px 40px rgba(99, 102, 241, 0.2);
+      transform: translateY(-6px) rotateX(4deg) rotateY(-4deg);
+      border-color: rgba(129, 140, 248, 0.5);
+      box-shadow: 0 22px 48px rgba(79, 70, 229, 0.24);
     }
 
-    /* Balanced medium-pace animations */
-    @keyframes floatMedium {
+    @keyframes floatBalanced {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
+      50% { transform: translateY(-8px); }
     }
 
-    @keyframes orbitMedium {
+    @keyframes spinBalanced {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
-    .animate-float-med { animation: floatMedium 8s ease-in-out infinite; }
-    .animate-orbit-med { animation: orbitMedium 42s linear infinite; }
-    .glow-focus { box-shadow: 0 0 48px rgba(99, 102, 241, 0.22); }
-    .glow-break { box-shadow: 0 0 48px rgba(16, 185, 129, 0.22); }
-    .ring-transition { transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease; }
-    input[type="range"] { accent-color: #6366f1; }
+    .animate-float-med { animation: floatBalanced 7.5s ease-in-out infinite; }
+    .animate-orbit-med { animation: spinBalanced 40s linear infinite; }
+    .ring-transition { transition: stroke-dashoffset 0.45s ease, stroke 0.45s ease; }
+    input[type="range"] { accent-color: #818cf8; }
   </style>
 </head>
 <body id="appBody" class="min-h-screen flex flex-col justify-between font-style-sans selection:bg-indigo-500 selection:text-white">
 
-  <!-- Medium-Speed Ambient 3D Background -->
+  <!-- Ambient 3D Orbits -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full bg-indigo-600/15 blur-[130px]"></div>
-    <div class="hidden md:flex items-center justify-center absolute top-28 right-12 w-64 h-64 rounded-full border border-indigo-500/15 animate-orbit-med">
-      <span class="w-3 h-3 rounded-full bg-cyan-400/70 -translate-y-32"></span>
+    <div class="hidden lg:flex items-center justify-center absolute top-24 right-14 w-72 h-72 rounded-full border border-indigo-400/15 animate-orbit-med">
+      <span class="w-3 h-3 rounded-full bg-cyan-400/80 -translate-y-36 shadow-md shadow-cyan-400/50"></span>
     </div>
-    <div class="hidden md:flex items-center justify-center absolute bottom-20 left-10 w-52 h-52 rounded-full border border-emerald-500/15 animate-orbit-med" style="animation-direction: reverse; animation-duration: 54s;">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70 translate-x-24"></span>
+    <div class="hidden lg:flex items-center justify-center absolute bottom-24 left-16 w-56 h-56 rounded-full border border-emerald-400/15 animate-orbit-med" style="animation-direction: reverse; animation-duration: 52s;">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 translate-x-28 shadow-md shadow-emerald-400/50"></span>
     </div>
   </div>
 
   <!-- 3D ENTRY SCREEN: CLASS 11th NEET + NAME + AUTO ID -->
   <section id="entry3DScreen" class="relative z-20 max-w-6xl w-full mx-auto px-4 py-8 my-auto scene-3d">
-    <div class="glass rounded-3xl p-6 sm:p-10 border border-indigo-500/25 shadow-2xl">
+    <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-indigo-400/25">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
-          <span>3D NEET Entry</span>
-          <span>•</span>
-          <span>Class 11th PCB</span>
-        </div>
-        <div class="text-xs text-slate-400">Free Student Study Companion</div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-indigo-500/20 to-cyan-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold tracking-wide">
+          ⚡ 3D NEET Command Entry • Class 11th PCB
+        </span>
+        <span class="text-xs text-slate-400">🎯 Precision Focus & Study Workspace</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
+        <div class="lg:col-span-7 space-y-5">
           <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            EduBase <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300">Class 11th NEET</span>
+            EduBase <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300">Class 11th NEET</span> 🚀
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Apna naam enter karein, apni unique <strong>Student ID</strong> banayein, dosto ke saath focus karein, aur Physics, Chemistry & Biology ke Formula Sheets, Notes, Short Notes, Quizzes aur Guru AI ke saath aage badhein.
+            Enter your name, get your instant <strong>Student ID</strong>, connect with study buddies, and stay sharp with <strong>Pomodoro / Custom / Flowtime</strong>, <strong>Smart Alarms</strong>, manual <strong>Formula Sheets, Notes & Short Notes</strong>, and <strong>Guru AI</strong>.
           </p>
 
-          <!-- Fixed Class 11th Badge + Name Input -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Selected Class</label>
-              <div class="px-4 py-2.5 rounded-2xl bg-indigo-600/20 border border-indigo-400/40 text-indigo-200 text-sm font-bold">
+              <label class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">🎓 Target Track</label>
+              <div class="px-4 py-3 rounded-2xl bg-indigo-500/15 border border-indigo-400/35 text-indigo-200 text-sm font-bold">
                 Class 11th NEET (PCB)
               </div>
             </div>
             <div>
-              <label for="studentNameInput" class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Enter Your Name</label>
-              <input id="studentNameInput" type="text" oninput="updateStudentProfile()" placeholder="Apna naam likhein..." class="w-full px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+              <label for="studentNameInput" class="block text-xs uppercase tracking-wider text-slate-400 font-semibold mb-1.5">👤 Your Name</label>
+              <input id="studentNameInput" type="text" oninput="updateStudentProfile()" placeholder="Enter your name..." class="w-full px-4 py-3 rounded-2xl bg-slate-950/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
             </div>
           </div>
 
-          <!-- Auto-Generated Student ID Box -->
-          <div class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <!-- Auto ID + Launch -->
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="text-[11px] uppercase tracking-wider text-slate-400">Auto-Generated Student ID</div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400">🆔 Auto-Generated Student ID</div>
               <div class="flex items-center gap-2 mt-1">
                 <span id="entryIdDisplay" class="mono text-base sm:text-lg font-bold text-cyan-300">EDU-11N-1001</span>
-                <button type="button" onclick="regenerateStudentId()" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">New ID</button>
-                <button type="button" onclick="copyStudentId()" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Copy</button>
+                <button type="button" onclick="regenerateStudentId()" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">🔄 New</button>
+                <button type="button" onclick="copyStudentId()" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">📋 Copy</button>
               </div>
             </div>
-            <button type="button" onclick="enterMainWorkspace()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition">
+            <button type="button" onclick="enterMainWorkspace()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition">
               Enter Workspace →
             </button>
           </div>
         </div>
 
-        <!-- 3D Floating PCB Cards -->
+        <!-- 3D PCB Cards -->
         <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5 animate-float-med">
-          <div class="card-3d bg-slate-900/85 border border-indigo-500/25 rounded-2xl p-4">
-            <div class="text-xs font-bold text-indigo-300 uppercase">Physics</div>
-            <div class="text-sm font-semibold text-white mt-0.5">Formula Sheet, Notes & Short Notes</div>
-            <div class="text-[11px] text-slate-400 mt-1">Class 11th Mechanics & Thermodynamics</div>
+          <div class="card-3d glass-panel border-indigo-500/30 rounded-2xl p-4">
+            <div class="text-xs font-extrabold text-indigo-300 uppercase">⚛️ Physics</div>
+            <div class="text-sm font-bold text-white mt-0.5">Formula Sheet, Notes & Short Notes</div>
+            <div class="text-[11px] text-slate-400 mt-1">Kinematics, Laws of Motion, Work & Energy</div>
           </div>
-          <div class="card-3d bg-slate-900/85 border border-cyan-500/25 rounded-2xl p-4">
-            <div class="text-xs font-bold text-cyan-300 uppercase">Chemistry</div>
-            <div class="text-sm font-semibold text-white mt-0.5">3D Periodic Table & Manual PDFs</div>
-            <div class="text-[11px] text-slate-400 mt-1">Physical, Organic & Inorganic Concepts</div>
+          <div class="card-3d glass-panel border-cyan-500/30 rounded-2xl p-4">
+            <div class="text-xs font-extrabold text-cyan-300 uppercase">🧪 Chemistry</div>
+            <div class="text-sm font-bold text-white mt-0.5">3D Periodic Table & Manual PDFs</div>
+            <div class="text-[11px] text-slate-400 mt-1">Atomic Structure, Bonding, Thermodynamics</div>
           </div>
-          <div class="card-3d bg-slate-900/85 border border-emerald-500/25 rounded-2xl p-4">
-            <div class="text-xs font-bold text-emerald-300 uppercase">Biology</div>
-            <div class="text-sm font-semibold text-white mt-0.5">Notes, Short Notes & AI Quiz Prep</div>
-            <div class="text-[11px] text-slate-400 mt-1">Class 11th NCERT & Revision Hub</div>
+          <div class="card-3d glass-panel border-emerald-500/30 rounded-2xl p-4">
+            <div class="text-xs font-extrabold text-emerald-300 uppercase">🧬 Biology</div>
+            <div class="text-sm font-bold text-white mt-0.5">Notes, Short Notes & Guru AI Quizzes</div>
+            <div class="text-[11px] text-slate-400 mt-1">Cell Cycle, Plant & Human Physiology</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MAIN WORKSPACE -->
+  <!-- MAIN WORKSPACE WITH VERTICAL NAVIGATION -->
   <div id="mainWorkspace" class="hidden relative z-10 flex-1 flex flex-col justify-between">
-    <!-- Header -->
+    <!-- Top Header -->
     <header class="max-w-7xl w-full mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <button type="button" onclick="open3DEntry()" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-indigo-500/25" title="Open 3D Entry">E</button>
+        <button type="button" onclick="open3DEntry()" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-500 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-indigo-500/30" title="Back to 3D Entry">⚡</button>
         <div>
           <div class="flex items-center gap-2">
             <h2 id="headerStudentTitle" class="font-bold text-base sm:text-lg tracking-tight">Student</h2>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-semibold">Class 11th NEET</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 font-semibold">Class 11th NEET</span>
           </div>
           <p class="text-xs text-slate-400">ID: <strong id="headerIdText" class="mono text-cyan-300">EDU-11N-1001</strong></p>
         </div>
       </div>
 
-      <!-- XP & Rank -->
-      <div class="glass rounded-2xl px-3.5 py-2 flex items-center gap-3">
+      <!-- XP & Rank Pill -->
+      <div class="glass-panel rounded-2xl px-4 py-2 flex items-center gap-3">
         <div>
           <div class="flex items-center gap-2">
-            <span id="rankBadge" class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300">NCERT Starter</span>
+            <span id="rankBadge" class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200">🌱 NCERT Starter</span>
             <span id="streakText" class="text-xs text-amber-400 font-semibold">🔥 1d</span>
           </div>
           <div class="mt-1 w-36 sm:w-44 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-            <div id="xpProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+            <div id="xpProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
         <div class="text-right">
@@ -184,331 +182,347 @@
         </div>
       </div>
 
-      <!-- Guard & Zen -->
+      <!-- Guard, Zen & Readability -->
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="toggleStrictMode()" id="strictBtn" class="glass px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white flex items-center gap-1.5">
+        <button type="button" onclick="toggleStrictMode()" id="strictBtn" class="glass-panel px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white flex items-center gap-1.5">
           <span id="strictDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
           Guard: <span id="strictLabel">OFF</span>
         </button>
-        <button type="button" onclick="toggleZenMode()" class="glass px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white">Zen (F)</button>
+        <button type="button" onclick="toggleZenMode()" class="glass-panel px-3 py-2 rounded-xl text-xs font-semibold text-slate-200 hover:text-white">🧘 Zen (F)</button>
+        <div class="glass-panel rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 text-xs">
+          <button type="button" onclick="changeFontSize(-1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-bold">A-</button>
+          <button type="button" onclick="changeFontSize(1)" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-bold">A+</button>
+          <select onchange="changeFontFamily(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-0.5 text-xs text-slate-200">
+            <option value="sans">Sans</option>
+            <option value="serif">Serif</option>
+            <option value="mono">Mono</option>
+          </select>
+        </div>
       </div>
     </header>
 
-    <!-- Nav & Typography Bar -->
-    <nav class="max-w-7xl w-full mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap gap-1.5 bg-slate-900/90 p-1 rounded-2xl border border-slate-800">
-        <button type="button" onclick="switchSection('focus')" id="nav-focus" class="sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Focus & Alarm</button>
-        <button type="button" onclick="switchSection('vault')" id="nav-vault" class="sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Formula, Notes & PDFs</button>
-        <button type="button" onclick="switchSection('periodic')" id="nav-periodic" class="sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">3D Periodic Table</button>
-        <button type="button" onclick="switchSection('quiz')" id="nav-quiz" class="sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Quiz & Guru AI</button>
-        <button type="button" onclick="switchSection('friends')" id="nav-friends" class="sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white">Friends & IDs</button>
-      </div>
-
-      <div class="glass rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs">
-        <span class="text-slate-400">Text:</span>
-        <button type="button" onclick="changeFontSize(-1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-bold">A-</button>
-        <button type="button" onclick="changeFontSize(1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-bold">A+</button>
-        <select onchange="changeFontFamily(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 text-xs text-slate-200">
-          <option value="sans">Sans</option>
-          <option value="serif">Serif</option>
-          <option value="mono">Mono</option>
-        </select>
-      </div>
-    </nav>
-
-    <!-- Strict Tab Guard Banner -->
-    <div id="strictWarning" class="hidden max-w-4xl w-full mx-auto px-4 mt-1">
+    <!-- Strict Tab Guard Warning -->
+    <div id="strictWarning" class="hidden max-w-5xl w-full mx-auto px-4 mt-1">
       <div class="bg-rose-500/15 border border-rose-500/40 text-rose-200 px-4 py-2.5 rounded-2xl text-xs flex items-center justify-between">
-        <span>⚠️ Tab switch detected during focus! Distractions logged: <strong id="distractionCount">0</strong></span>
+        <span>⚠️ Tab switch detected during active focus! Distractions: <strong id="distractionCount">0</strong></span>
         <button type="button" onclick="document.getElementById('strictWarning').classList.add('hidden')" class="font-bold ml-3">✕</button>
       </div>
     </div>
 
-    <!-- 1. FOCUS TIMER, AUDIO & SMART ALARM -->
-    <section id="sec-focus" class="sec-panel max-w-7xl w-full mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div id="timerCard" class="lg:col-span-7 glass rounded-3xl p-6 sm:p-8 glow-focus transition-all">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div class="inline-flex bg-slate-900 p-1 rounded-xl border border-slate-800">
-            <button type="button" onclick="switchTimerMode('pomodoro')" id="tmode-pomodoro" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">Pomodoro</button>
-            <button type="button" onclick="switchTimerMode('custom')" id="tmode-custom" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Custom</button>
-            <button type="button" onclick="switchTimerMode('flowtime')" id="tmode-flowtime" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Flowtime</button>
-          </div>
-          <div id="customPresets" class="hidden flex flex-wrap gap-1.5">
-            <button type="button" onclick="setCustomMins(25)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">25m</button>
-            <button type="button" onclick="setCustomMins(50)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">50m</button>
-            <button type="button" onclick="setCustomMins(90)" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">90m</button>
-            <button type="button" onclick="setCustomMins(180)" class="px-2.5 py-1 rounded-lg bg-indigo-600/30 text-indigo-200 border border-indigo-500/30 text-xs">180m</button>
-          </div>
-        </div>
+    <!-- Penalty Toast -->
+    <div id="penaltyBanner" class="hidden max-w-5xl w-full mx-auto px-4 mt-1">
+      <div id="penaltyBannerText" class="bg-amber-500/15 border border-amber-400/40 text-amber-200 px-4 py-2.5 rounded-2xl text-xs font-semibold"></div>
+    </div>
 
-        <!-- PCB Subject & Topic -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-5">
-          <select id="pcbSubject" class="bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biology">Biology</option>
-          </select>
-          <select id="studyActivity" class="bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
-            <option value="Formula Sheet">Formula Sheet</option>
-            <option value="Notes">Notes</option>
-            <option value="Short Notes">Short Notes</option>
-            <option value="Practice & Revision">Practice & Revision</option>
-          </select>
-          <input id="topicInput" type="text" placeholder="Chapter / Topic..." class="bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500" />
-        </div>
+    <!-- VERTICAL SIDEBAR + CONTENT AREA -->
+    <div class="max-w-7xl w-full mx-auto px-4 py-3 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start flex-1">
+      <!-- Vertical Navigation Rail -->
+      <aside id="verticalNav" class="lg:col-span-3 glass-panel rounded-3xl p-3 flex lg:flex-col gap-1.5 overflow-x-auto">
+        <button type="button" onclick="switchSection('focus')" id="nav-focus" class="sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md whitespace-nowrap">
+          <span>⏱️</span>
+          <span>Focus & Alarm</span>
+        </button>
+        <button type="button" onclick="switchSection('vault')" id="nav-vault" class="sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 hover:text-white whitespace-nowrap">
+          <span>📚</span>
+          <span>Formula, Notes & Short Notes</span>
+        </button>
+        <button type="button" onclick="switchSection('periodic')" id="nav-periodic" class="sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 hover:text-white whitespace-nowrap">
+          <span>🧪</span>
+          <span>3D Periodic Table</span>
+        </button>
+        <button type="button" onclick="switchSection('quiz')" id="nav-quiz" class="sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 hover:text-white whitespace-nowrap">
+          <span>🧠</span>
+          <span>Quiz & Guru AI</span>
+        </button>
+        <button type="button" onclick="switchSection('friends')" id="nav-friends" class="sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 hover:text-white whitespace-nowrap">
+          <span>👥</span>
+          <span>Friends & Study IDs</span>
+        </button>
+      </aside>
 
-        <!-- Ring -->
-        <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto flex items-center justify-center">
-          <svg class="w-full h-full -rotate-90" viewBox="0 0 260 260">
-            <circle cx="130" cy="130" r="114" stroke="rgba(148,163,184,0.12)" stroke-width="10" fill="none" />
-            <circle id="progressRing" cx="130" cy="130" r="114" stroke="#6366f1" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="716.28" stroke-dashoffset="0" class="ring-transition" />
-          </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span id="phaseLabel" class="text-xs uppercase tracking-widest text-indigo-400 font-semibold">Focus Session</span>
-            <div id="timeDisplay" class="mono text-5xl sm:text-6xl font-bold text-white my-1">25:00</div>
-            <div id="flowBreakInfo" class="hidden text-xs text-emerald-400 font-medium">Earned Break: 0m</div>
-          </div>
-        </div>
+      <!-- Main Section Container -->
+      <main id="mainContentCol" class="lg:col-span-9 space-y-6">
 
-        <!-- Controls -->
-        <div class="mt-6 flex flex-wrap justify-center gap-2.5">
-          <button type="button" onclick="toggleTimer()" id="startPauseBtn" class="px-7 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30">Start (Space)</button>
-          <button type="button" onclick="resetTimer()" class="px-4 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">Reset (R)</button>
-          <button type="button" onclick="addMinutes(5)" class="px-3.5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">+5m</button>
-          <button type="button" onclick="finishSessionNow()" class="px-4 py-3 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold">Claim XP</button>
-        </div>
+        <!-- 1. FOCUS TIMER, EARLY QUIT XP PENALTY, AUDIO & SMART ALARM -->
+        <section id="sec-focus" class="sec-panel grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <div id="timerCard" class="xl:col-span-7 glass-panel rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="inline-flex bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+                <button type="button" onclick="switchTimerMode('pomodoro')" id="tmode-pomodoro" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Pomodoro</button>
+                <button type="button" onclick="switchTimerMode('custom')" id="tmode-custom" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Custom</button>
+                <button type="button" onclick="switchTimerMode('flowtime')" id="tmode-flowtime" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Flowtime</button>
+              </div>
+              <div id="customPresets" class="hidden flex flex-wrap gap-1.5">
+                <button type="button" onclick="setCustomMins(25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">25m</button>
+                <button type="button" onclick="setCustomMins(50)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">50m</button>
+                <button type="button" onclick="setCustomMins(90)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">90m</button>
+                <button type="button" onclick="setCustomMins(180)" class="px-2.5 py-1 rounded-lg bg-indigo-600/30 text-indigo-200 border border-indigo-500/30 text-xs">180m</button>
+              </div>
+            </div>
 
-        <!-- Stats -->
-        <div class="mt-6 pt-4 border-t border-slate-800 grid grid-cols-3 gap-3 text-center">
-          <div class="bg-slate-900/70 rounded-2xl p-3">
-            <div class="text-[11px] text-slate-400">Today Focused</div>
-            <div id="todayMins" class="mono font-bold text-base text-white">0m</div>
-          </div>
-          <div class="bg-slate-900/70 rounded-2xl p-3">
-            <div class="text-[11px] text-slate-400">Sessions</div>
-            <div id="sessionsDone" class="mono font-bold text-base text-indigo-300">0</div>
-          </div>
-          <div class="bg-slate-900/70 rounded-2xl p-3">
-            <div class="text-[11px] text-slate-400">Friends Added</div>
-            <div id="friendCountStat" class="mono font-bold text-base text-cyan-300">0</div>
-          </div>
-        </div>
-      </div>
+            <!-- PCB Tag & Topic -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-5">
+              <select id="pcbSubject" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="Physics">⚛️ Physics</option>
+                <option value="Chemistry">🧪 Chemistry</option>
+                <option value="Biology">🧬 Biology</option>
+              </select>
+              <select id="studyActivity" class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                <option value="Formula Sheet">📐 Formula Sheet</option>
+                <option value="Notes">📘 Notes</option>
+                <option value="Short Notes">📝 Short Notes</option>
+                <option value="Practice">⚡ Practice</option>
+              </select>
+              <input id="topicInput" type="text" placeholder="Chapter / Topic..." class="bg-slate-950/90 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500" />
+            </div>
 
-      <!-- Audio + Alarm + Log -->
-      <div id="focusSideCol" class="lg:col-span-5 space-y-6">
-        <div class="glass rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-3">
+            <!-- Timer Ring -->
+            <div class="relative w-60 h-60 sm:w-68 sm:h-68 mx-auto flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 260 260">
+                <circle cx="130" cy="130" r="114" stroke="rgba(148,163,184,0.12)" stroke-width="10" fill="none" />
+                <circle id="progressRing" cx="130" cy="130" r="114" stroke="#818cf8" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="716.28" stroke-dashoffset="0" class="ring-transition" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="phaseLabel" class="text-xs uppercase tracking-widest text-cyan-300 font-bold">🎯 Focus Mode</span>
+                <div id="timeDisplay" class="mono text-5xl font-extrabold text-white my-1">25:00</div>
+                <div id="flowBreakInfo" class="hidden text-xs text-emerald-400 font-semibold">☕ Earned Break: 0m</div>
+              </div>
+            </div>
+
+            <!-- Controls (Early quit deducts XP) -->
+            <div class="mt-5 flex flex-wrap justify-center gap-2">
+              <button type="button" onclick="toggleTimer()" id="startPauseBtn" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:brightness-110 text-white font-bold text-sm shadow-lg shadow-indigo-600/25">▶ Start (Space)</button>
+              <button type="button" onclick="quitSessionEarly()" class="px-4 py-2.5 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-xs font-bold">⚠️ Quit (-XP)</button>
+              <button type="button" onclick="resetTimer()" class="px-3.5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">↺ Reset (R)</button>
+              <button type="button" onclick="addMinutes(5)" class="px-3 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">+5m</button>
+              <button type="button" onclick="finishSessionNow()" class="px-4 py-2.5 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold">✅ Complete (+XP)</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="mt-6 pt-4 border-t border-slate-800/80 grid grid-cols-3 gap-3 text-center">
+              <div class="bg-slate-950/75 rounded-2xl p-3 border border-slate-800/70">
+                <div class="text-[11px] text-slate-400">⏳ Today Focused</div>
+                <div id="todayMins" class="mono font-bold text-base text-white">0m</div>
+              </div>
+              <div class="bg-slate-950/75 rounded-2xl p-3 border border-slate-800/70">
+                <div class="text-[11px] text-slate-400">🏆 Sessions</div>
+                <div id="sessionsDone" class="mono font-bold text-base text-indigo-300">0</div>
+              </div>
+              <div class="bg-slate-950/75 rounded-2xl p-3 border border-slate-800/70">
+                <div class="text-[11px] text-slate-400">👥 Friends</div>
+                <div id="friendCountStat" class="mono font-bold text-base text-cyan-300">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Audio + Smart Alarm + Log -->
+          <div id="focusSideCol" class="xl:col-span-5 space-y-5">
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h3 class="font-bold text-sm">🎧 Binaural Beats & Sound</h3>
+                  <p class="text-[11px] text-slate-400">Web Audio API focus synthesizer</p>
+                </div>
+                <button type="button" onclick="stopAllAudio()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">🔇 Mute</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3">
+                <button type="button" onclick="toggleBinaural(40)" id="bin-40" class="bin-btn p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-left">
+                  <div class="text-xs font-bold text-indigo-300">40Hz Gamma</div>
+                  <div class="text-[10px] text-slate-400">Deep Memory</div>
+                </button>
+                <button type="button" onclick="toggleBinaural(14)" id="bin-14" class="bin-btn p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-left">
+                  <div class="text-xs font-bold text-cyan-300">14Hz Beta</div>
+                  <div class="text-[10px] text-slate-400">Active Logic</div>
+                </button>
+                <button type="button" onclick="toggleBinaural(10)" id="bin-10" class="bin-btn p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-left">
+                  <div class="text-xs font-bold text-emerald-300">10Hz Alpha</div>
+                  <div class="text-[10px] text-slate-400">Calm Recall</div>
+                </button>
+                <button type="button" onclick="toggleBrownNoise()" id="brownBtn" class="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-left">
+                  <div class="text-xs font-bold text-amber-300">🌧️ Brown Noise</div>
+                  <div id="brownStatus" class="text-[10px] text-slate-400">Off</div>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                <input id="masterVol" type="range" min="0" max="1" step="0.05" value="0.25" oninput="updateVol()" class="w-full" />
+                <label class="flex items-center gap-1.5 text-xs text-slate-300 whitespace-nowrap">
+                  <input id="voiceEnabled" type="checkbox" checked class="accent-indigo-500" /> 🗣️ Voice
+                </label>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-sm">⏰ Smart Alarm</h3>
+                <span id="liveClock" class="mono text-xs text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-lg">00:00:00</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-2">
+                <input id="alarmTime" type="time" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white" />
+                <input id="alarmLabel" type="text" placeholder="Alarm label..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white" />
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <select id="alarmMathMode" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-200">
+                  <option value="math">🧮 Math Challenge</option>
+                  <option value="normal">🔔 Normal Stop</option>
+                </select>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="ringAlarm('Test Alarm', 'math')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs">Test</button>
+                  <button type="button" onclick="addAlarm()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">+ Add</button>
+                </div>
+              </div>
+              <div id="alarmList" class="space-y-2 max-h-28 overflow-y-auto"></div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-sm">📋 Session Log</h3>
+                <button type="button" onclick="clearSessions()" class="text-[11px] text-slate-400 hover:text-rose-400">Clear</button>
+              </div>
+              <div id="sessionHistory" class="space-y-2 max-h-32 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MANUAL FORMULA SHEET, NOTES & SHORT NOTES -->
+        <section id="sec-vault" class="sec-panel hidden glass-panel rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-sm">Binaural Beats & Focus Audio</h3>
-              <p class="text-[11px] text-slate-400">Web Audio API sound generator</p>
+              <h3 class="text-lg font-bold">📚 Formula Sheet, Notes & Short Notes</h3>
+              <p class="text-xs text-slate-400">Add your own PDF files or links manually for Formula Sheet, Notes, and Short Notes</p>
             </div>
-            <button type="button" onclick="stopAllAudio()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700">Mute</button>
-          </div>
-          <div class="grid grid-cols-2 gap-2 mb-3">
-            <button type="button" onclick="toggleBinaural(40)" id="bin-40" class="bin-btn p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left">
-              <div class="text-xs font-semibold text-indigo-300">40Hz Gamma</div>
-              <div class="text-[10px] text-slate-400">Deep Focus</div>
-            </button>
-            <button type="button" onclick="toggleBinaural(14)" id="bin-14" class="bin-btn p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left">
-              <div class="text-xs font-semibold text-cyan-300">14Hz Beta</div>
-              <div class="text-[10px] text-slate-400">Problem Solving</div>
-            </button>
-            <button type="button" onclick="toggleBinaural(10)" id="bin-10" class="bin-btn p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left">
-              <div class="text-xs font-semibold text-emerald-300">10Hz Alpha</div>
-              <div class="text-[10px] text-slate-400">Calm Study</div>
-            </button>
-            <button type="button" onclick="toggleBrownNoise()" id="brownBtn" class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-left">
-              <div class="text-xs font-semibold text-amber-300">Brown Noise</div>
-              <div id="brownStatus" class="text-[10px] text-slate-400">Off</div>
-            </button>
-          </div>
-          <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
-            <input id="masterVol" type="range" min="0" max="1" step="0.05" value="0.25" oninput="updateVol()" class="w-full" />
-            <label class="flex items-center gap-1.5 text-xs text-slate-300 whitespace-nowrap">
-              <input id="voiceEnabled" type="checkbox" checked class="accent-indigo-500" /> Voice
-            </label>
-          </div>
-        </div>
-
-        <div class="glass rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-sm">Smart Study Alarm</h3>
-            <span id="liveClock" class="mono text-xs text-indigo-300 bg-indigo-500/10 px-2.5 py-1 rounded-lg">00:00:00</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2 mb-2">
-            <input id="alarmTime" type="time" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white" />
-            <input id="alarmLabel" type="text" placeholder="Alarm label..." class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white" />
-          </div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <select id="alarmMathMode" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-200">
-              <option value="math">Math Challenge</option>
-              <option value="normal">Normal Stop</option>
-            </select>
             <div class="flex gap-1.5">
-              <button type="button" onclick="ringAlarm('Test Alarm', 'math')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs">Test</button>
-              <button type="button" onclick="addAlarm()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold">Add</button>
+              <button type="button" onclick="filterVault('All')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-xs font-bold">All</button>
+              <button type="button" onclick="filterVault('Physics')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Physics</button>
+              <button type="button" onclick="filterVault('Chemistry')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Chemistry</button>
+              <button type="button" onclick="filterVault('Biology')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Biology</button>
             </div>
           </div>
-          <div id="alarmList" class="space-y-2 max-h-32 overflow-y-auto"></div>
-        </div>
 
-        <div class="glass rounded-3xl p-5">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="font-bold text-sm">Study Log</h3>
-            <button type="button" onclick="clearSessions()" class="text-[11px] text-slate-400 hover:text-rose-400">Clear</button>
-          </div>
-          <div id="sessionHistory" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. MANUAL FORMULA SHEET, NOTES & SHORT NOTES (PDF / FILE VAULT) -->
-    <section id="sec-vault" class="sec-panel hidden max-w-7xl w-full mx-auto px-4 py-4 space-y-6">
-      <div class="glass rounded-3xl p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="text-lg font-bold">Formula Sheet, Notes & Short Notes (Manual PDF / File Add)</h3>
-            <p class="text-xs text-slate-400">Yahan aap apni Formula Sheet, Notes, aur Short Notes ki PDF file ya link manually add aur open kar sakte hain</p>
-          </div>
-          <div class="flex gap-1.5">
-            <button type="button" onclick="filterVault('All')" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-xs font-semibold">All</button>
-            <button type="button" onclick="filterVault('Physics')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Physics</button>
-            <button type="button" onclick="filterVault('Chemistry')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Chemistry</button>
-            <button type="button" onclick="filterVault('Biology')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs">Biology</button>
-          </div>
-        </div>
-
-        <!-- Manual Upload / Link Form (Order: Formula Sheet -> Notes -> Short Notes) -->
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 mb-5 bg-slate-900/75 p-4 rounded-2xl border border-slate-800">
-          <select id="vaultSub" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-            <option value="Physics">Physics</option>
-            <option value="Chemistry">Chemistry</option>
-            <option value="Biology">Biology</option>
-          </select>
-          <select id="vaultCategory" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
-            <option value="Formula Sheet">Formula Sheet</option>
-            <option value="Notes">Notes</option>
-            <option value="Short Notes">Short Notes</option>
-          </select>
-          <input id="vaultTitle" type="text" placeholder="Title (e.g., Kinematics Formula Sheet)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
-          <input id="vaultFileInput" type="file" accept=".pdf,application/pdf" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-300" />
-          <div class="flex gap-2">
-            <input id="vaultUrlInput" type="text" placeholder="Or PDF link..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
-            <button type="button" onclick="addManualMaterial()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">Save</button>
-          </div>
-        </div>
-
-        <div id="vaultGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- 3. 3D INTERACTIVE PERIODIC TABLE -->
-    <section id="sec-periodic" class="sec-panel hidden max-w-7xl w-full mx-auto px-4 py-4 scene-3d">
-      <div class="glass rounded-3xl p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="text-lg font-bold">3D Interactive Periodic Table (Chemistry)</h3>
-            <p class="text-xs text-slate-400">Element card par click karke details dekhein</p>
-          </div>
-          <div id="selectedElementBox" class="bg-slate-900 border border-cyan-500/30 rounded-2xl px-4 py-2.5 text-xs">
-            <span class="text-cyan-300 font-bold">Hydrogen (H)</span> • Atomic No: <strong>1</strong> • Mass: <strong>1.008</strong> • Group: <strong>Non-metal</strong>
-          </div>
-        </div>
-        <div id="periodicGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-2.5"></div>
-      </div>
-    </section>
-
-    <!-- 4. QUIZ (FILE / GURU AI) & GURU AI MENTOR -->
-    <section id="sec-quiz" class="sec-panel hidden max-w-7xl w-full mx-auto px-4 py-4 space-y-6">
-      <!-- Quiz Setup via File or Guru AI Prompt (No hardcoded quiz questions) -->
-      <div class="glass rounded-3xl p-6 space-y-4">
-        <div>
-          <h3 class="text-lg font-bold">Quiz Builder (Add File or Ask Guru AI)</h3>
-          <p class="text-xs text-slate-400">Yahan koi pre-made question bank nahi hai—apni file add karein ya jo quiz chahiye uska topic/prompt Guru AI ko bhejein</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">1. Add Reference File (Optional)</label>
-            <input id="quizRefFile" type="file" accept=".pdf,.txt,.md" onchange="handleQuizFileSelect(this)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300" />
-            <div id="quizFileLabel" class="text-[11px] text-cyan-300 mt-1">No file selected</div>
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs text-slate-400 mb-1">2. Kis Cheez Ka Quiz Chahiye? (Topic / Notes / Question Count)</label>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
+            <select id="vaultSub" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="Physics">⚛️ Physics</option>
+              <option value="Chemistry">🧪 Chemistry</option>
+              <option value="Biology">🧬 Biology</option>
+            </select>
+            <select id="vaultCategory" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="Formula Sheet">📐 Formula Sheet</option>
+              <option value="Notes">📘 Notes</option>
+              <option value="Short Notes">📝 Short Notes</option>
+            </select>
+            <input id="vaultTitle" type="text" placeholder="Title (e.g., Rotational Formula Sheet)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="vaultFileInput" type="file" accept=".pdf,application/pdf" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-300" />
             <div class="flex gap-2">
-              <input id="quizRequestInput" type="text" placeholder="e.g., Cell Cycle NCERT se 10 MCQs bana do..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
-              <button type="button" onclick="sendQuizRequestToGuru()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">Generate via Guru AI</button>
+              <input id="vaultUrlInput" type="text" placeholder="Or PDF link..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <button type="button" onclick="addManualMaterial()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">Save</button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Guru AI Panel -->
-      <div class="glass rounded-3xl p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300">Guru AI</h3>
-            <p class="text-xs text-slate-400">Concepts samajhne aur quiz prompts taiyar karne ke liye Guru AI</p>
+          <div id="vaultGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- 3. 3D PERIODIC TABLE -->
+        <section id="sec-periodic" class="sec-panel hidden glass-panel rounded-3xl p-6 scene-3d">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-lg font-bold">🧪 3D Interactive Periodic Table</h3>
+              <p class="text-xs text-slate-400">Click any element tile to inspect atomic properties</p>
+            </div>
+            <div id="selectedElementBox" class="bg-slate-950/90 border border-cyan-500/30 rounded-2xl px-4 py-2.5 text-xs">
+              <span class="text-cyan-300 font-bold">Hydrogen (H)</span> • Atomic No: <strong>1</strong> • Mass: <strong>1.008</strong> • Type: <strong>Non-metal</strong>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="quickGuru('Explain Class 11th Physics kinematics formulas and concepts')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px]">Physics Concept</button>
-            <button type="button" onclick="quickGuru('Explain Class 11th Chemistry chemical bonding basics')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px]">Chemistry Concept</button>
-            <button type="button" onclick="quickGuru('Give Class 11th Biology revision plan from short notes')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px]">Biology Plan</button>
+          <div id="periodicGrid" class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-2.5"></div>
+        </section>
+
+        <!-- 4. QUIZ & GURU AI -->
+        <section id="sec-quiz" class="sec-panel hidden space-y-6">
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div>
+              <h3 class="text-lg font-bold">🧠 Custom Quiz via File or Guru AI</h3>
+              <p class="text-xs text-slate-400">No pre-filled questions—attach a file or ask Guru AI to generate questions for your chosen notes/topic</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">📄 Attach File (Optional)</label>
+                <input id="quizRefFile" type="file" accept=".pdf,.txt,.md" onchange="handleQuizFileSelect(this)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300" />
+                <div id="quizFileLabel" class="text-[11px] text-cyan-300 mt-1">No file chosen</div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs text-slate-400 mb-1">✨ What Quiz Do You Want Guru AI to Create?</label>
+                <div class="flex gap-2">
+                  <input id="quizRequestInput" type="text" placeholder="e.g., Create 10 NEET MCQs from Cell Division short notes..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+                  <button type="button" onclick="sendQuizRequestToGuru()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-xs font-bold">Generate Quiz</button>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div id="guruChatBox" class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 h-64 overflow-y-auto space-y-3 text-sm">
-          <div class="bg-indigo-500/15 border border-indigo-500/30 rounded-2xl p-3 max-w-2xl">
-            <div class="text-[11px] font-bold text-indigo-300 mb-1">Guru AI</div>
-            Namaste! Main hoon <strong>Guru AI</strong>. Apni file select karke ya jis topic ka quiz/concept chahiye wo likh kar bhejein.
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300">🤖 Guru AI — Concept & Quiz Mentor</h3>
+                <p class="text-xs text-slate-400">Ask for concept clarity, formula breakdowns, or quiz prompts</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="quickGuru('Break down Class 11th Physics kinematics key formulas and common traps')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]">⚛️ Physics Tip</button>
+                <button type="button" onclick="quickGuru('Explain Class 11th Chemistry chemical bonding and VSEPR shapes')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]">🧪 Chemistry Tip</button>
+                <button type="button" onclick="quickGuru('Give a crisp revision checklist for Class 11th Biology short notes')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px]">🧬 Biology Tip</button>
+              </div>
+            </div>
+
+            <div id="guruChatBox" class="bg-slate-950/85 border border-slate-800 rounded-2xl p-4 h-64 overflow-y-auto space-y-3 text-sm">
+              <div class="bg-indigo-500/15 border border-indigo-500/30 rounded-2xl p-3 max-w-2xl">
+                <div class="text-[11px] font-bold text-indigo-300 mb-1">🤖 Guru AI</div>
+                Welcome to <strong>Guru AI</strong>! Select a reference file or type any Class 11th PCB topic or quiz request to get started.
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="guruInput" type="text" placeholder="Ask Guru AI a concept or quiz prompt..." onkeydown="if(event.key==='Enter') sendGuruMessage()" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
+              <button type="button" onclick="sendGuruMessage()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-bold">Send 🚀</button>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="flex gap-2">
-          <input id="guruInput" type="text" placeholder="Guru AI se kuch bhi puchein ya quiz prompt likhein..." onkeydown="if(event.key==='Enter') sendGuruMessage()" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white" />
-          <button type="button" onclick="sendGuruMessage()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-bold">Send</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FRIENDS & AUTO-ID SYSTEM -->
-    <section id="sec-friends" class="sec-panel hidden max-w-7xl w-full mx-auto px-4 py-4">
-      <div class="glass rounded-3xl p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 class="text-lg font-bold">Friends & Student IDs</h3>
-            <p class="text-xs text-slate-400">Apni ID share karein, dost ki ID search karke add karein, aur saath study focus track karein</p>
+        <!-- 5. FRIENDS & AUTO-ID SYSTEM -->
+        <section id="sec-friends" class="sec-panel hidden glass-panel rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold">👥 Friends & Study IDs</h3>
+              <p class="text-xs text-slate-400">Share your ID or search a friend's ID to add them to your Class 11th focus circle</p>
+            </div>
+            <div class="bg-slate-950 border border-cyan-500/30 px-4 py-2 rounded-2xl text-xs">
+              Your ID: <strong id="friendsMyId" class="mono text-cyan-300">EDU-11N-1001</strong>
+            </div>
           </div>
-          <div class="bg-slate-900 border border-cyan-500/30 px-4 py-2 rounded-2xl text-xs">
-            Your ID: <strong id="friendsMyId" class="mono text-cyan-300">EDU-11N-1001</strong>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="friendSearchInput" type="text" placeholder="Search Friend ID (e.g., EDU-11N-5042)" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <input id="friendNameInput" type="text" placeholder="Friend name" class="sm:w-48 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <button type="button" onclick="addFriend()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-sm font-bold">+ Add Friend</button>
           </div>
-        </div>
 
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="friendSearchInput" type="text" placeholder="Search Friend ID (e.g., EDU-11N-4821)" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-          <input id="friendNameInput" type="text" placeholder="Friend name" class="sm:w-48 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-          <button type="button" onclick="addFriend()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-sm font-bold">Add Friend</button>
-        </div>
+          <div id="friendsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </section>
 
-        <div id="friendsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
+      </main>
+    </div>
 
     <!-- FOOTER WITH EXACT CREDIT -->
     <footer class="max-w-7xl w-full mx-auto px-4 py-4 mt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
       <span>Made by Mohak Bawane with love</span>
-      <span>Shortcuts: <strong class="text-slate-300">Space</strong> Start/Pause • <strong class="text-slate-300">R</strong> Reset • <strong class="text-slate-300">F</strong> Zen</span>
+      <span>Shortcuts: <strong class="text-slate-200">Space</strong> Start/Pause • <strong class="text-slate-200">R</strong> Reset • <strong class="text-slate-200">F</strong> Zen</span>
     </footer>
   </div>
 
   <!-- SMART ALARM MODAL -->
   <div id="alarmModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass max-w-md w-full rounded-3xl p-6 text-center border border-amber-500/40">
+    <div class="glass-panel max-w-md w-full rounded-3xl p-6 text-center border border-amber-500/40">
       <div class="text-3xl mb-2">⏰</div>
       <h3 id="alarmModalTitle" class="text-xl font-bold text-white">Study Alarm</h3>
-      <div id="alarmMathWrap" class="mt-4 bg-slate-900 p-4 rounded-2xl border border-slate-800">
-        <div id="alarmMathQ" class="mono text-2xl font-bold text-amber-300 mb-3">14 + 21 = ?</div>
-        <input id="alarmMathAns" type="number" placeholder="Answer" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-center mono text-white" />
+      <div id="alarmMathWrap" class="mt-4 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+        <div id="alarmMathQ" class="mono text-2xl font-bold text-amber-300 mb-3">15 + 24 = ?</div>
+        <input id="alarmMathAns" type="number" placeholder="Type answer" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-center mono text-white" />
       </div>
       <div class="mt-5 flex justify-center gap-2">
         <button type="button" onclick="snoozeAlarm5()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-xs font-semibold">Snooze 5m</button>
@@ -519,11 +533,11 @@
 
   <script>
     const RANKS = [
-      { name: 'NCERT Starter', min: 0 },
-      { name: 'Concept Builder', min: 250 },
-      { name: 'PYQ Hunter', min: 600 },
-      { name: 'PCB Warrior', min: 1200 },
-      { name: 'NEET Ranker', min: 2200 }
+      { name: '🌱 NCERT Starter', min: 0 },
+      { name: '📘 Concept Builder', min: 250 },
+      { name: '🎯 PYQ Hunter', min: 600 },
+      { name: '⚡ PCB Warrior', min: 1200 },
+      { name: '👑 NEET Ranker', min: 2200 }
     ];
 
     const ELEMENTS = [
@@ -547,7 +561,7 @@
       { sym: 'Fe', name: 'Iron', num: 26, mass: '55.85', cat: 'Transition Metal' }
     ];
 
-    let state = JSON.parse(localStorage.getItem('edubase_11pcb_v1')) || {
+    let state = JSON.parse(localStorage.getItem('edubase_11pcb_v2')) || {
       entered: false,
       studentName: '',
       studentId: 'EDU-11N-' + Math.floor(1000 + Math.random() * 9000),
@@ -562,14 +576,22 @@
     };
 
     function persist() {
-      localStorage.setItem('edubase_11pcb_v1', JSON.stringify(state));
+      localStorage.setItem('edubase_11pcb_v2', JSON.stringify(state));
       renderAll();
     }
 
-    // --- ENTRY: CLASS 11th + NAME + AUTO ID ---
+    function showNotice(msg) {
+      const box = document.getElementById('penaltyBanner');
+      const txt = document.getElementById('penaltyBannerText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 4500);
+    }
+
+    // --- ENTRY ---
     function updateStudentProfile() {
       state.studentName = document.getElementById('studentNameInput').value;
-      localStorage.setItem('edubase_11pcb_v1', JSON.stringify(state));
+      localStorage.setItem('edubase_11pcb_v2', JSON.stringify(state));
     }
 
     function regenerateStudentId() {
@@ -579,7 +601,7 @@
 
     function copyStudentId() {
       navigator.clipboard?.writeText(state.studentId);
-      alert(`Copied ID: ${state.studentId}`);
+      showNotice(`📋 Copied ID: ${state.studentId}`);
     }
 
     function enterMainWorkspace() {
@@ -596,14 +618,14 @@
       document.getElementById('entry3DScreen').classList.remove('hidden');
     }
 
-    // --- NAVIGATION & FONT ---
+    // --- VERTICAL NAV & FONT ---
     function switchSection(sec) {
       document.querySelectorAll('.sec-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`sec-${sec}`).classList.remove('hidden');
       document.querySelectorAll('.sec-tab').forEach(t => {
-        t.className = 'sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white';
+        t.className = 'sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/70 hover:text-white whitespace-nowrap';
       });
-      document.getElementById(`nav-${sec}`).className = 'sec-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white';
+      document.getElementById(`nav-${sec}`).className = 'sec-tab w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md whitespace-nowrap';
     }
 
     let fontScale = 1;
@@ -618,7 +640,7 @@
       body.classList.add(`font-style-${style}`);
     }
 
-    // --- TIMER ---
+    // --- TIMER + EARLY QUIT PENALTY ---
     let timerMode = 'pomodoro';
     let totalSec = 25 * 60;
     let remSec = 25 * 60;
@@ -638,7 +660,7 @@
       const val = timerMode === 'flowtime' ? flowSec : remSec;
       document.getElementById('timeDisplay').textContent = fmt(val);
       if (timerMode === 'flowtime') {
-        document.getElementById('flowBreakInfo').textContent = `Earned Break: ${Math.floor(flowSec / 300)}m`;
+        document.getElementById('flowBreakInfo').textContent = `☕ Earned Break: ${Math.floor(flowSec / 300)}m`;
         document.getElementById('progressRing').style.strokeDashoffset = RING_LEN - ((flowSec % 3600) / 3600) * RING_LEN;
       } else {
         const ratio = totalSec > 0 ? remSec / totalSec : 0;
@@ -652,7 +674,7 @@
       ['pomodoro', 'custom', 'flowtime'].forEach(k => {
         const el = document.getElementById(`tmode-${k}`);
         el.className = k === m
-          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white'
           : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white';
       });
       document.getElementById('customPresets').classList.toggle('hidden', m !== 'custom');
@@ -676,7 +698,7 @@
     function startTimer() {
       if (running) return;
       running = true;
-      document.getElementById('startPauseBtn').textContent = 'Pause (Space)';
+      document.getElementById('startPauseBtn').textContent = '⏸ Pause (Space)';
       speak('Focus session started.');
       intervalId = setInterval(() => {
         if (timerMode === 'flowtime') { flowSec++; drawTimer(); }
@@ -688,7 +710,31 @@
     function pauseTimer() {
       running = false;
       clearInterval(intervalId);
-      document.getElementById('startPauseBtn').textContent = 'Start (Space)';
+      document.getElementById('startPauseBtn').textContent = '▶ Start (Space)';
+    }
+
+    function quitSessionEarly() {
+      const hadProgress = running || (timerMode === 'flowtime' ? flowSec > 0 : remSec < totalSec);
+      pauseTimer();
+      if (!hadProgress) {
+        resetTimer();
+        return;
+      }
+      const spentSec = timerMode === 'flowtime' ? flowSec : (totalSec - remSec);
+      const spentMins = Math.max(1, Math.round(spentSec / 60));
+      const penalty = Math.max(10, spentMins * 2);
+      state.xp = Math.max(0, state.xp - penalty);
+      state.logs.unshift({
+        sub: document.getElementById('pcbSubject').value,
+        act: 'Early Quit',
+        topic: document.getElementById('topicInput').value.trim() || 'Abandoned Session',
+        mins: spentMins,
+        xp: -penalty
+      });
+      resetTimer();
+      persist();
+      showNotice(`⚠️ Session ended early! You lost ${penalty} XP.`);
+      speak(`Session quit early. ${penalty} XP deducted.`);
     }
 
     function resetTimer() {
@@ -721,7 +767,8 @@
       resetTimer();
       persist();
       playBeep();
-      speak(`Session complete. ${earnedXp} XP added.`);
+      showNotice(`✅ Session completed! +${earnedXp} XP earned.`);
+      speak(`Session complete. ${earnedXp} XP earned.`);
     }
 
     function toggleStrictMode() {
@@ -741,10 +788,14 @@
 
     function toggleZenMode() {
       zen = !zen;
+      document.getElementById('verticalNav').classList.toggle('hidden', zen);
       document.getElementById('focusSideCol').classList.toggle('hidden', zen);
+      const mainCol = document.getElementById('mainContentCol');
+      mainCol.classList.toggle('lg:col-span-9', !zen);
+      mainCol.classList.toggle('lg:col-span-12', zen);
       const card = document.getElementById('timerCard');
-      card.classList.toggle('lg:col-span-7', !zen);
-      card.classList.toggle('lg:col-span-12', zen);
+      card.classList.toggle('xl:col-span-7', !zen);
+      card.classList.toggle('xl:col-span-12', zen);
     }
 
     // --- AUDIO & VOICE ---
@@ -923,7 +974,10 @@
       const fileInput = document.getElementById('vaultFileInput');
       const urlVal = document.getElementById('vaultUrlInput').value.trim();
 
-      if (!title) { alert('Please enter a title.'); return; }
+      if (!title) {
+        showNotice('⚠️ Please enter a title first.');
+        return;
+      }
 
       let openHref = urlVal || '';
       let fileName = '';
@@ -946,6 +1000,7 @@
       document.getElementById('vaultUrlInput').value = '';
       fileInput.value = '';
       persist();
+      showNotice(`📚 Saved "${title}" under ${category}.`);
     }
 
     function filterVault(sub) {
@@ -966,24 +1021,24 @@
         : state.materials.filter(m => m.sub === activeVaultFilter);
 
       if (list.length === 0) {
-        grid.innerHTML = '<div class="col-span-full text-xs text-slate-400 bg-slate-900/60 border border-slate-800 rounded-2xl p-6 text-center">Abhi koi manual file/link add nahi hui hai. Upar se Formula Sheet, Notes, ya Short Notes add karein.</div>';
+        grid.innerHTML = '<div class="col-span-full text-xs text-slate-400 bg-slate-950/70 border border-slate-800 rounded-2xl p-6 text-center">No materials added yet. Use the form above to add your Formula Sheet, Notes, or Short Notes PDF/link.</div>';
         return;
       }
 
       grid.innerHTML = list.map(m => `
-        <div class="card-3d bg-slate-900/85 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+        <div class="card-3d bg-slate-950/85 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between text-[11px]">
-              <span class="font-bold text-indigo-300">${m.sub} • ${m.category}</span>
+              <span class="font-bold text-cyan-300">${m.sub} • ${m.category}</span>
               <button type="button" onclick="deleteMaterial(${m.id})" class="text-slate-500 hover:text-rose-400">✕</button>
             </div>
             <div class="text-sm font-bold text-white mt-1.5">${m.title}</div>
-            ${m.fileName ? `<div class="text-[11px] text-cyan-300 mt-1">PDF: ${m.fileName}</div>` : ''}
+            ${m.fileName ? `<div class="text-[11px] text-indigo-300 mt-1">📎 ${m.fileName}</div>` : ''}
           </div>
           <div>
             ${m.href
-              ? `<a href="${m.href}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/30 text-xs font-semibold">Open File / Link</a>`
-              : `<span class="text-[11px] text-slate-500">Saved in list (no file/URL attached)</span>`}
+              ? `<a href="${m.href}" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-200 border border-indigo-500/30 text-xs font-semibold">Open File / Link ↗</a>`
+              : `<span class="text-[11px] text-slate-500">Saved without file/link</span>`}
           </div>
         </div>
       `).join('');
@@ -994,7 +1049,7 @@
       const grid = document.getElementById('periodicGrid');
       if (!grid) return;
       grid.innerHTML = ELEMENTS.map(el => `
-        <button type="button" onclick="selectElement('${el.name}','${el.sym}',${el.num},'${el.mass}','${el.cat}')" class="card-3d bg-slate-900/90 hover:border-cyan-400/50 border border-slate-800 rounded-2xl p-3 text-left">
+        <button type="button" onclick="selectElement('${el.name}','${el.sym}',${el.num},'${el.mass}','${el.cat}')" class="card-3d bg-slate-950/90 hover:border-cyan-400/50 border border-slate-800 rounded-2xl p-3 text-left">
           <div class="flex items-center justify-between text-[10px] text-slate-400 mono">
             <span>${el.num}</span>
             <span>${el.mass}</span>
@@ -1010,13 +1065,13 @@
         `<span class="text-cyan-300 font-bold">${name} (${sym})</span> • Atomic No: <strong>${num}</strong> • Mass: <strong>${mass}</strong> • Type: <strong>${cat}</strong>`;
     }
 
-    // --- QUIZ FILE & GURU AI ---
+    // --- QUIZ & GURU AI ---
     let selectedQuizFileName = '';
 
     function handleQuizFileSelect(input) {
       const f = input.files && input.files[0];
       selectedQuizFileName = f ? f.name : '';
-      document.getElementById('quizFileLabel').textContent = selectedQuizFileName ? `Selected: ${selectedQuizFileName}` : 'No file selected';
+      document.getElementById('quizFileLabel').textContent = selectedQuizFileName ? `📎 Attached: ${selectedQuizFileName}` : 'No file chosen';
     }
 
     function appendGuruMsg(sender, text, isUser = false) {
@@ -1031,20 +1086,20 @@
     }
 
     function replyFromGuru(promptText) {
-      const fileNote = selectedQuizFileName ? ` (Reference file: <strong>${selectedQuizFileName}</strong>)` : '';
-      const reply = `Prompt received for <strong>Class 11th NEET</strong>${fileNote}: "<em>${promptText}</em>".<br/>Aap is prompt ko apne connected AI/Guru model mein bhej kar is topic/file ke custom MCQs ya step-by-step explanation generate kar sakte hain.`;
-      setTimeout(() => appendGuruMsg('Guru AI', reply, false), 250);
+      const fileTag = selectedQuizFileName ? ` with file <strong>${selectedQuizFileName}</strong>` : '';
+      const reply = `Ready for <strong>Class 11th NEET</strong>${fileTag}: "<em>${promptText}</em>".<br/>Use this prompt with your connected AI/Guru workflow to generate tailored practice questions or concept breakdowns.`;
+      setTimeout(() => appendGuruMsg('🤖 Guru AI', reply, false), 220);
     }
 
     function sendQuizRequestToGuru() {
       const req = document.getElementById('quizRequestInput').value.trim();
       if (!req && !selectedQuizFileName) {
-        alert('Please select a file or enter what quiz you want.');
+        showNotice('⚠️ Select a file or describe the quiz you want.');
         return;
       }
       const msg = req || `Generate a quiz from ${selectedQuizFileName}`;
       switchSection('quiz');
-      appendGuruMsg(state.studentName || 'You', `Quiz Request: ${msg}`, true);
+      appendGuruMsg(`👤 ${state.studentName || 'Student'}`, `Quiz Request: ${msg}`, true);
       replyFromGuru(msg);
       document.getElementById('quizRequestInput').value = '';
     }
@@ -1053,25 +1108,26 @@
       const inp = document.getElementById('guruInput');
       const txt = inp.value.trim();
       if (!txt) return;
-      appendGuruMsg(state.studentName || 'You', txt, true);
+      appendGuruMsg(`👤 ${state.studentName || 'Student'}`, txt, true);
       replyFromGuru(txt);
       inp.value = '';
     }
 
     function quickGuru(txt) {
-      appendGuruMsg(state.studentName || 'You', txt, true);
+      appendGuruMsg(`👤 ${state.studentName || 'Student'}`, txt, true);
       replyFromGuru(txt);
     }
 
     // --- FRIENDS ---
     function addFriend() {
       const fid = document.getElementById('friendSearchInput').value.trim().toUpperCase();
-      const fname = document.getElementById('friendNameInput').value.trim() || 'NEET Friend';
+      const fname = document.getElementById('friendNameInput').value.trim() || 'NEET Buddy';
       if (!fid) return;
       state.friends.push({ id: fid, name: fname, status: 'Class 11th NEET' });
       document.getElementById('friendSearchInput').value = '';
       document.getElementById('friendNameInput').value = '';
       persist();
+      showNotice(`👥 Added ${fname} (${fid}) to your study list.`);
     }
 
     function removeFriend(idx) {
@@ -1107,12 +1163,11 @@
         document.getElementById('nextRankText').textContent = 'Top Rank';
       }
 
-      // Alarms
       const alarmList = document.getElementById('alarmList');
       alarmList.innerHTML = state.alarms.length === 0
         ? '<p class="text-[11px] text-slate-500">No alarms set.</p>'
         : state.alarms.map(a => `
-          <div class="flex items-center justify-between bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-800">
+          <div class="flex items-center justify-between bg-slate-950/85 px-3 py-2 rounded-xl border border-slate-800">
             <div>
               <span class="mono font-bold text-xs text-white">${a.time}</span>
               <span class="text-xs text-slate-300 ml-2">${a.label}</span>
@@ -1125,26 +1180,24 @@
           </div>
         `).join('');
 
-      // Session Log
       const logEl = document.getElementById('sessionHistory');
       logEl.innerHTML = state.logs.length === 0
         ? '<p class="text-slate-500 italic">No study sessions logged yet.</p>'
         : state.logs.map(l => `
-          <div class="flex items-center justify-between bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-800">
+          <div class="flex items-center justify-between bg-slate-950/85 px-3 py-2 rounded-xl border border-slate-800">
             <div>
               <div class="text-slate-200 font-medium">${l.topic}</div>
               <div class="text-[10px] text-slate-400">${l.sub} • ${l.act} • ${l.mins}m</div>
             </div>
-            <span class="mono font-bold text-indigo-300">+${l.xp} XP</span>
+            <span class="mono font-bold ${l.xp >= 0 ? 'text-emerald-300' : 'text-rose-400'}">${l.xp >= 0 ? '+' : ''}${l.xp} XP</span>
           </div>
         `).join('');
 
-      // Friends
       const fGrid = document.getElementById('friendsGrid');
       fGrid.innerHTML = state.friends.length === 0
-        ? '<div class="col-span-full text-xs text-slate-400 bg-slate-900/60 border border-slate-800 rounded-2xl p-5 text-center">Abhi koi friend add nahi hua hai. Apni ID share karein ya friend ki ID search karke add karein.</div>'
+        ? '<div class="col-span-full text-xs text-slate-400 bg-slate-950/70 border border-slate-800 rounded-2xl p-5 text-center">No friends added yet. Share your ID or search a friend ID above.</div>'
         : state.friends.map((f, idx) => `
-          <div class="card-3d bg-slate-900/85 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+          <div class="card-3d bg-slate-950/85 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
             <div>
               <div class="text-sm font-bold text-white">${f.name}</div>
               <div class="mono text-xs text-cyan-300 mt-0.5">${f.id}</div>
@@ -1162,7 +1215,6 @@
       persist();
     }
 
-    // Shortcuts
     document.addEventListener('keydown', (e) => {
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.code === 'Space') { e.preventDefault(); toggleTimer(); }
@@ -1170,7 +1222,6 @@
       if (e.key.toLowerCase() === 'f') toggleZenMode();
     });
 
-    // Init
     buildPeriodicTable();
     drawTimer();
     renderAll();
