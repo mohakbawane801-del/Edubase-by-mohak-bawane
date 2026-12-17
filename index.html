@@ -25,6 +25,38 @@
 
     .mono { font-family: 'JetBrains Mono', monospace; }
 
+    /* Dr. Doom Loading Screen (Appears first, before ID creation) */
+    #doomLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.24), transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.22), transparent 45%),
+        #040711;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #doomLoader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes doomFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.015); }
+    }
+
+    .doom-frame {
+      animation: doomFloat 3.6s ease-in-out infinite;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 45px rgba(16, 185, 129, 0.22);
+    }
+
     /* Rich Animated Aurora Mesh Background */
     .aurora-bg {
       position: fixed;
@@ -53,7 +85,6 @@
       100% { transform: translate(45px, -35px) scale(1.12); }
     }
 
-    /* Glass Bento Box Cards */
     .bento-card {
       background: linear-gradient(155deg, rgba(17, 24, 39, 0.82), rgba(9, 13, 26, 0.72));
       backdrop-filter: blur(20px);
@@ -75,7 +106,6 @@
       box-shadow: 0 20px 50px rgba(2, 6, 23, 0.65);
     }
 
-    /* Advanced Alarm Pulsing Wings & Color Waves */
     @keyframes wingPulse {
       0%, 100% { transform: scale(1); opacity: 0.45; }
       50% { transform: scale(1.18); opacity: 0.9; }
@@ -87,13 +117,8 @@
       100% { background-position: 0% 50%; }
     }
 
-    .alarm-wave-ring {
-      animation: wingPulse 2.4s ease-in-out infinite;
-    }
-
-    .alarm-wave-ring-2 {
-      animation: wingPulse 2.4s ease-in-out infinite 0.8s;
-    }
+    .alarm-wave-ring { animation: wingPulse 2.4s ease-in-out infinite; }
+    .alarm-wave-ring-2 { animation: wingPulse 2.4s ease-in-out infinite 0.8s; }
 
     .alarm-gradient-active {
       background: linear-gradient(270deg, #6366f1, #06b6d4, #ec4899, #f59e0b);
@@ -115,6 +140,43 @@
 </head>
 <body class="selection:bg-indigo-500 selection:text-white">
 
+  <!-- STEP 1: DR. DOOM LOADING SCREEN (BEFORE ID CREATION) -->
+  <div id="doomLoader">
+    <div class="doom-frame max-w-md w-full rounded-[32px] p-6 sm:p-7 bg-slate-950/90 border border-emerald-400/35 text-center space-y-5">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900 border border-indigo-400/35 mx-auto">
+        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-cyan-400 to-emerald-400 flex items-center justify-center text-slate-950 font-extrabold text-sm">⚡</span>
+        <span class="font-extrabold tracking-tight text-sm text-white">EduBase <span class="text-cyan-300">PCB</span></span>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-emerald-500/30 bg-slate-900 aspect-video flex items-center justify-center">
+        <img
+          id="doomPhoto"
+          src="doom.jpg"
+          alt="Doctor Doom"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; document.getElementById('doomFallback').classList.remove('hidden');"
+        />
+        <div id="doomFallback" class="hidden flex-col items-center justify-center p-6 text-center">
+          <div class="text-4xl mb-2">🛡️</div>
+          <div class="text-xs text-emerald-300 font-bold">DR. DOOM</div>
+          <div class="text-[11px] text-slate-400 mt-1">Put <code>doom.jpg</code> in your repo root or set <code>DOOM_IMAGE_URL</code></div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xl sm:text-2xl font-extrabold tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-cyan-200 to-indigo-300">
+          EVEN BACKLOG ANSWERS ME
+        </div>
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="doomProgress" class="h-full w-1/4 bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 transition-all duration-300"></div>
+        </div>
+        <button type="button" onclick="dismissDoomLoader()" class="mt-2 px-4 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-xs font-semibold text-slate-200">
+          Continue to ID Setup →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Animated Aurora Background -->
   <div class="aurora-bg">
     <div class="aurora-orb w-96 h-96 bg-indigo-600/40 -top-16 -left-16"></div>
@@ -122,7 +184,7 @@
     <div class="aurora-orb w-80 h-80 bg-fuchsia-600/30 bottom-10 left-1/3" style="animation-delay: -10s;"></div>
   </div>
 
-  <!-- 3D ENTRY SCREEN (Class 11th NEET + Name + Auto ID) -->
+  <!-- STEP 2: ENTRY & ID CREATION SCREEN -->
   <section id="entryScreen" class="relative z-20 min-h-screen flex items-center justify-center px-4 py-10">
     <div class="glass-panel max-w-4xl w-full rounded-[32px] p-7 sm:p-11 border border-indigo-400/25 view-enter">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -170,10 +232,9 @@
     </div>
   </section>
 
-  <!-- MAIN APP (Bento Hub + Right-Side Floating Navigation Bar) -->
+  <!-- STEP 3: MAIN APP -->
   <div id="mainApp" class="hidden relative z-10 min-h-screen flex flex-col justify-between">
 
-    <!-- Top Compact Status Bar -->
     <header class="max-w-7xl w-full mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <button type="button" onclick="openView('hub')" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center font-extrabold text-lg shadow-lg shadow-indigo-500/30" title="Back to Hub">⚡</button>
@@ -186,7 +247,6 @@
         </div>
       </div>
 
-      <!-- XP & Live Clock -->
       <div class="flex flex-wrap items-center gap-2.5">
         <div class="glass-panel rounded-2xl px-4 py-2 flex items-center gap-3">
           <div>
@@ -206,16 +266,13 @@
       </div>
     </header>
 
-    <!-- Notice / Toast -->
     <div id="toastBar" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900/95 border border-cyan-400/50 text-xs font-bold text-cyan-100 shadow-2xl"></div>
 
-    <!-- CONTENT + RIGHT-SIDE VERTICAL BAR -->
     <div class="max-w-7xl w-full mx-auto px-4 py-4 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-      <!-- Left/Main Dynamic Area (9 cols) -->
       <main class="lg:col-span-9 order-2 lg:order-1">
 
-        <!-- 🏠 BENTO BOX HUB -->
+        <!-- BENTO BOX HUB -->
         <section id="view-hub" class="app-view view-enter space-y-5">
           <div class="flex items-center justify-between">
             <div>
@@ -225,7 +282,6 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Box 1: Advanced Smart Alarm -->
             <button type="button" onclick="openView('alarm')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-500/20 blur-2xl group-hover:bg-fuchsia-500/30 transition"></div>
               <div class="flex items-center justify-between">
@@ -237,7 +293,6 @@
               <div class="mt-4 text-xs font-bold text-amber-300 flex items-center gap-1">Open Alarm Studio →</div>
             </button>
 
-            <!-- Box 2: Focus Timer & Binaural Beats -->
             <button type="button" onclick="openView('focus')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-indigo-500/25 blur-2xl group-hover:bg-cyan-500/30 transition"></div>
               <div class="flex items-center justify-between">
@@ -249,7 +304,6 @@
               <div class="mt-4 text-xs font-bold text-cyan-300 flex items-center gap-1">Start Focusing →</div>
             </button>
 
-            <!-- Box 3: Manual PDF Vault -->
             <button type="button" onclick="openView('vault')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-500/20 blur-2xl"></div>
               <div class="flex items-center justify-between">
@@ -261,7 +315,6 @@
               <div class="mt-4 text-xs font-bold text-emerald-300 flex items-center gap-1">Open Vault →</div>
             </button>
 
-            <!-- Box 4: Guru AI & Custom Quiz -->
             <button type="button" onclick="openView('guru')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
               <div class="flex items-center justify-between">
@@ -275,7 +328,7 @@
           </div>
         </section>
 
-        <!-- ⏰ ADVANCED SMART ALARM STUDIO -->
+        <!-- SMART ALARM STUDIO -->
         <section id="view-alarm" class="app-view hidden view-enter space-y-5">
           <div id="alarmHeroCard" class="glass-panel rounded-[32px] p-6 sm:p-8 relative overflow-hidden border border-indigo-400/25">
             <div id="alarmColorAura" class="absolute inset-0 opacity-20 pointer-events-none transition-all duration-700" style="background: radial-gradient(circle at 50% 45%, #6366f1, #06b6d4 45%, transparent 72%);"></div>
@@ -333,7 +386,7 @@
           </div>
         </section>
 
-        <!-- ⏱️ FOCUS TIMER & BINAURAL BEATS -->
+        <!-- FOCUS TIMER & BINAURAL BEATS -->
         <section id="view-focus" class="app-view hidden view-enter grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="xl:col-span-7 glass-panel rounded-3xl p-6 text-center">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -411,7 +464,7 @@
           </div>
         </section>
 
-        <!-- 📚 MANUAL PDF VAULT -->
+        <!-- MANUAL PDF VAULT -->
         <section id="view-vault" class="app-view hidden view-enter glass-panel rounded-3xl p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -437,7 +490,7 @@
           <div id="vaultCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- 🤖 GURU AI (LIVE VIA NETLIFY FUNCTION — NO API KEY NEEDED) -->
+        <!-- GURU AI -->
         <section id="view-guru" class="app-view hidden view-enter glass-panel rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -458,7 +511,7 @@
           </div>
         </section>
 
-        <!-- 👥 FRIENDS & IDs -->
+        <!-- FRIENDS & IDs -->
         <section id="view-friends" class="app-view hidden view-enter glass-panel rounded-3xl p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -477,7 +530,7 @@
 
       </main>
 
-      <!-- RIGHT-SIDE FLOATING VERTICAL NAVIGATION BAR (3 cols) -->
+      <!-- RIGHT-SIDE FLOATING VERTICAL NAVIGATION BAR -->
       <aside class="lg:col-span-3 order-1 lg:order-2 lg:sticky lg:top-5">
         <div class="glass-panel rounded-3xl p-3 flex lg:flex-col gap-1.5 overflow-x-auto border border-indigo-400/20">
           <div class="hidden lg:block px-3 py-1.5 text-[10px] uppercase tracking-widest text-slate-400 font-bold">Quick Bar</div>
@@ -503,7 +556,6 @@
       </aside>
     </div>
 
-    <!-- Footer -->
     <footer class="max-w-7xl w-full mx-auto px-4 py-5 text-center text-xs text-slate-400">
       Made by <strong class="text-slate-200">Mohak Bawane</strong> with love
     </footer>
@@ -527,6 +579,31 @@
   </div>
 
   <script>
+    const DOOM_IMAGE_URL = 'doom.jpg'; // Apni Dr. Doom image ko repo mein 'doom.jpg' naam se rakhein ya yahan URL daalein
+    document.getElementById('doomPhoto').src = DOOM_IMAGE_URL;
+
+    function dismissDoomLoader() {
+      const loader = document.getElementById('doomLoader');
+      if (!loader || loader.classList.contains('fade-out')) return;
+      loader.classList.add('fade-out');
+      document.getElementById('entryScreen').classList.remove('hidden');
+      setTimeout(() => loader.remove(), 600);
+    }
+
+    (function runDoomLoader() {
+      const bar = document.getElementById('doomProgress');
+      let p = 25;
+      const t = setInterval(() => {
+        p = Math.min(100, p + 25);
+        if (bar) bar.style.width = p + '%';
+        if (p >= 100) {
+          clearInterval(t);
+          setTimeout(dismissDoomLoader, 350);
+        }
+      }, 350);
+      setTimeout(dismissDoomLoader, 2400);
+    })();
+
     const STORE_KEY = 'edubase_pcb_cmd_os_v1';
     const state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
       name: '',
@@ -552,7 +629,6 @@
       window._toastT = setTimeout(() => bar.classList.add('hidden'), 2600);
     }
 
-    /* Audio Engine: UI Tap + Binaural + Brown Noise + Alarm Tone */
     let audioCtx = null;
     function getCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -586,7 +662,6 @@
       persist();
     }
 
-    /* Entry Screen & IDs */
     function regenId() {
       tapSfx();
       state.id = 'EDU-11N-' + Math.floor(1000 + Math.random() * 9000);
@@ -622,7 +697,6 @@
       document.getElementById('rankLabel').textContent = rank;
     }
 
-    /* Navigation */
     function openView(id) {
       tapSfx();
       document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
@@ -636,7 +710,6 @@
       }
     }
 
-    /* Smart Alarm Studio */
     const themes = {
       indigo: { name: 'Cyber Indigo Wave', grad: 'radial-gradient(circle at 50% 45%, #6366f1, #06b6d4 45%, transparent 72%)', ring: 'border-cyan-400/50' },
       sunset: { name: 'Sunset Amber Pulse', grad: 'radial-gradient(circle at 50% 45%, #f59e0b, #ec4899 45%, transparent 72%)', ring: 'border-amber-400/50' },
@@ -757,7 +830,6 @@
       showToast(`Snoozed to ${t}`);
     }
 
-    /* Focus Timer + Tab Guard */
     let timerMode = 'pomodoro';
     let focusTotal = 25 * 60;
     let focusSec = 25 * 60;
@@ -856,7 +928,6 @@
       }
     });
 
-    /* Binaural Beats & Brown Noise */
     let beatNodes = null;
     let beatGain = null;
     let brownSrc = null;
@@ -920,7 +991,6 @@
       if (beatGain) beatGain.gain.value = parseFloat(document.getElementById('beatVol').value || '0.25') * 0.2;
     }
 
-    /* Manual PDF Vault */
     function saveVaultItem() {
       tapSfx();
       const sub = document.getElementById('vSub').value;
@@ -963,7 +1033,6 @@
       });
     }
 
-    /* Friends */
     function addFriendItem() {
       tapSfx();
       const id = document.getElementById('fIdInput').value.trim();
@@ -992,7 +1061,6 @@
       });
     }
 
-    /* LIVE GURU AI (Calls Netlify Serverless Function — NO API KEY IN BROWSER) */
     function addGuruBubble(sender, text, isUser) {
       const box = document.getElementById('guruMessages');
       const div = document.createElement('div');
@@ -1039,7 +1107,6 @@
       }
     }
 
-    /* Live Clock & Alarm Checker */
     setInterval(() => {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
@@ -1060,7 +1127,6 @@
       });
     }, 1000);
 
-    /* Init */
     syncHud();
     renderAlarms();
     renderVault();
