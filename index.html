@@ -6,15 +6,14 @@
   <title>EduBase PCB — Class 11th NEET</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131a2a;
-      --card-2: #192237;
-      --text: #eef2ff;
-      --muted: #9aa7c7;
+      --bg: #090d16;
+      --card: #121929;
+      --card-2: #182238;
+      --text: #f1f5ff;
+      --muted: #98a6c7;
       --accent: #6366f1;
       --accent-2: #22d3ee;
       --danger: #ef4444;
-      --ok: #22c55e;
       --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -23,6 +22,7 @@
       color: var(--text);
       min-height: 100vh;
       padding: 20px 84px 48px 20px;
+      transition: background 0.4s ease;
     }
     .topbar {
       display: flex;
@@ -40,6 +40,7 @@
     .brand p { color: var(--muted); font-size: 0.85rem; }
     .student-badge {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 10px;
       background: var(--card-2);
@@ -49,7 +50,7 @@
     }
     .bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
       margin-bottom: 20px;
     }
@@ -70,7 +71,7 @@
       background: var(--card-2);
       color: var(--text);
     }
-    input, select, textarea { flex: 1; min-width: 160px; }
+    input, select, textarea { flex: 1; min-width: 150px; }
     button {
       background: var(--accent);
       border: none;
@@ -81,20 +82,26 @@
     button.danger { background: var(--danger); }
     .xp-box { font-weight: 700; color: var(--accent-2); }
     .chat-box {
-      max-height: 300px;
+      max-height: 320px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 12px;
-      padding: 10px;
+      padding: 12px;
       background: var(--bg);
       border-radius: 12px;
     }
-    .msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; line-height: 1.45; }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      max-width: 86%;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
     .msg.user { align-self: flex-end; background: var(--accent); }
     .msg.ai { align-self: flex-start; background: var(--card-2); }
-    .vault-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .vault-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .vault-item {
       display: flex;
       justify-content: space-between;
@@ -127,10 +134,11 @@
       text-align: center;
     }
     .right-nav a:hover { background: var(--card-2); color: var(--text); }
-    .alarm-active { animation: pulseBg 1.2s infinite alternate; }
-    @keyframes pulseBg {
-      from { background: #1e1b4b; }
-      to { background: #4c0519; }
+    .alarm-active { animation: alarmShift 1.1s infinite alternate; }
+    @keyframes alarmShift {
+      0% { background: #1e1b4b; }
+      50% { background: #0f172a; }
+      100% { background: #4c0519; }
     }
     footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 28px; }
   </style>
@@ -160,7 +168,7 @@
       <h2>Guru AI (Class 11th NEET Mentor)</h2>
       <div class="chat-box" id="guruChat"></div>
       <div class="row">
-        <input id="guruPrompt" placeholder="Ask a PCB doubt or request MCQs..." onkeydown="if(event.key==='Enter') askGuruLive()" />
+        <input id="guruPrompt" placeholder="Ask a PCB doubt or request MCQs..." onkeydown="if(event.key==='Enter') { tapSound(); askGuruLive(); }" />
         <button onclick="tapSound(); askGuruLive()">Send</button>
       </div>
     </div>
@@ -173,7 +181,7 @@
           <option value="50">Deep Focus (50 min)</option>
           <option value="custom">Custom Minutes</option>
         </select>
-        <input id="customMin" type="number" min="1" max="180" value="15" style="max-width:90px;" />
+        <input id="customMin" type="number" min="1" max="180" value="15" style="max-width:95px;" />
       </div>
       <p id="timerReadout" style="font-size:2rem;font-weight:700;margin:10px 0;">25:00</p>
       <div class="row">
@@ -210,7 +218,7 @@
       <p id="mathQuestion" style="font-weight:700;margin-bottom:8px;"></p>
       <div class="row">
         <input id="mathAnswer" type="number" placeholder="Answer to stop alarm" style="max-width:200px;" />
-        <button onclick="solveAlarm()">Stop Alarm</button>
+        <button onclick="tapSound(); solveAlarm()">Stop Alarm</button>
       </div>
     </div>
   </section>
@@ -238,7 +246,7 @@
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.frequency.value = 520;
+        osc.frequency.value = 540;
         gain.gain.value = 0.04;
         osc.connect(gain);
         gain.connect(ctx.destination);
