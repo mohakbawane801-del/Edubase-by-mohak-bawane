@@ -102,6 +102,7 @@
         radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.18), transparent 46%),
         radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.20), transparent 40%),
         #050814;
+      transition: background 0.6s ease;
     }
 
     .aurora-orb {
@@ -210,7 +211,7 @@
   </div>
 
   <!-- Aurora Background -->
-  <div class="aurora-bg">
+  <div id="auroraBg" class="aurora-bg">
     <div class="aurora-orb w-96 h-96 bg-indigo-600/40 -top-16 -left-16"></div>
     <div class="aurora-orb w-96 h-96 bg-cyan-500/35 top-1/3 -right-20" style="animation-delay: -5s;"></div>
     <div class="aurora-orb w-80 h-80 bg-fuchsia-600/30 bottom-10 left-1/3" style="animation-delay: -10s;"></div>
@@ -221,7 +222,7 @@
     <div class="glass-panel max-w-4xl w-full rounded-[32px] p-7 sm:p-11 border border-indigo-400/25 view-enter">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
         <span class="px-3.5 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 text-xs font-bold tracking-wide">
-          CLASS 11th NEET • PCB COMMAND OS
+          CLASS 11th NEET • PCB COMMAND OS • ALL PRO FEATURES FREE
         </span>
         <button type="button" onclick="toggleSfx()" class="sfx-btn px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-xs font-semibold text-cyan-300 transition hover:border-cyan-400/50">
           🔊 ON
@@ -232,7 +233,7 @@
         Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300">EduBase PCB</span>
       </h1>
       <p class="text-sm sm:text-base text-slate-300 mt-3 max-w-2xl">
-        Your interactive Bento-box study workspace with Smart Alarm, Binaural Focus Engine, manual Formula/Notes PDF Vault, and live Guru AI.
+        Screen Time & Custom Schedules (Morning, Afternoon, Evening, Night), Study Groups, Focus Timer with Strict Mode, Distraction/Protection Rules, Themes, Binaural Beats, PDF Vault & Guru AI.
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7">
@@ -288,7 +289,7 @@
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <div>
                 <div id="popUserName" class="text-sm font-extrabold text-white">Student</div>
-                <div class="text-[11px] text-indigo-300 font-semibold">Class 11th NEET</div>
+                <div class="text-[11px] text-indigo-300 font-semibold">Class 11th NEET • ALL UNLOCKED</div>
               </div>
               <span id="rankLabel" class="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-[10px] font-bold text-indigo-200">🌱 NCERT Starter</span>
             </div>
@@ -297,6 +298,10 @@
               <button type="button" onclick="copyId()" class="mono font-bold text-cyan-300 hover:underline flex items-center gap-1">
                 <span id="topUserId">EDU-11N-1001</span>
               </button>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400">App Screen Time</span>
+              <span id="popScreenTime" class="mono font-bold text-emerald-300">00:00:00</span>
             </div>
             <div>
               <div class="flex items-center justify-between text-[11px] mb-1">
@@ -312,6 +317,11 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openView('schedule')" class="hidden md:flex px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 hover:border-emerald-300/60 items-center gap-1.5 text-xs font-bold text-emerald-200 transition" title="View App Screen Time & Schedules">
+          <span>📱</span>
+          <span id="headerScreenTime" class="mono">00:00:00</span>
+        </button>
+
         <div class="px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 flex items-center gap-2 text-xs font-bold">
           <span id="streakLabel" class="text-amber-400">🔥 1d</span>
           <span class="w-px h-3 bg-slate-700"></span>
@@ -335,12 +345,62 @@
 
         <!-- BENTO BOX HUB -->
         <section id="view-hub" class="app-view view-enter space-y-5">
-          <div>
-            <h2 class="text-2xl font-extrabold tracking-tight">Command Hub</h2>
-            <p class="text-xs text-slate-400">Tap any module box to launch</p>
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold tracking-tight">Command Hub</h2>
+              <p class="text-xs text-slate-400">Tap any module box to launch • All features unlocked</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs bg-slate-900/80 border border-slate-800 px-3.5 py-2 rounded-2xl">
+              <span class="text-slate-400">Today's Screen Time:</span>
+              <span id="hubScreenTime" class="mono font-extrabold text-emerald-300">00:00:00</span>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" onclick="openView('schedule')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-500/20 blur-2xl group-hover:bg-cyan-500/30 transition"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">🗓️</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">SCREEN TIME & SLOTS</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-white mt-4">Screen Time & Custom Schedules</h3>
+              <p class="text-xs text-slate-300 mt-1">Morning, Afternoon, Evening & Night study slots with custom days & direct timer launch.</p>
+              <div class="mt-4 text-xs font-bold text-emerald-300">Open Schedules & Screen Time →</div>
+            </button>
+
+            <button type="button" onclick="openView('focus')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-indigo-500/25 blur-2xl group-hover:bg-cyan-500/30 transition"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">⏱️</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-[11px] font-bold">STRICT FOCUS & BEATS</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-white mt-4">Focus Timer & Binaural Beats</h3>
+              <p class="text-xs text-slate-300 mt-1">Pomodoro, Custom, Flowtime, Strict Mode lock, 40Hz Gamma / Beta / Alpha beats & Brown Noise.</p>
+              <div class="mt-4 text-xs font-bold text-cyan-300">Start Focusing →</div>
+            </button>
+
+            <button type="button" onclick="openView('groups')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-cyan-500/20 blur-2xl group-hover:bg-indigo-500/30 transition"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">👥</span>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-200 text-[11px] font-bold">GROUP FOCUS & INVITE</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-white mt-4">Study Groups & Rooms</h3>
+              <p class="text-xs text-slate-300 mt-1">Create or search study groups, share invite links, and study together on a shared focus timer.</p>
+              <div class="mt-4 text-xs font-bold text-cyan-300">Open Study Groups →</div>
+            </button>
+
+            <button type="button" onclick="openView('shield')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-rose-500/20 blur-2xl group-hover:bg-amber-500/30 transition"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-3xl">🛡️</span>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 text-[11px] font-bold">RULES & THEMES</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-white mt-4">Blocker Rules, Strict Mode & Themes</h3>
+              <p class="text-xs text-slate-300 mt-1">Reels/Shorts, YouTube/Browser study rules, protection preferences & custom themes.</p>
+              <div class="mt-4 text-xs font-bold text-rose-300">Configure Shield & Themes →</div>
+            </button>
+
             <button type="button" onclick="openView('alarm')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-500/20 blur-2xl group-hover:bg-fuchsia-500/30 transition"></div>
               <div class="flex items-center justify-between">
@@ -352,29 +412,18 @@
               <div class="mt-4 text-xs font-bold text-amber-300">Open Alarm Studio →</div>
             </button>
 
-            <button type="button" onclick="openView('focus')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
-              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-indigo-500/25 blur-2xl group-hover:bg-cyan-500/30 transition"></div>
-              <div class="flex items-center justify-between">
-                <span class="text-3xl">⏱️</span>
-                <span class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-[11px] font-bold">EARLY QUIT -XP</span>
-              </div>
-              <h3 class="text-xl font-extrabold text-white mt-4">Focus Timer & Binaural</h3>
-              <p class="text-xs text-slate-300 mt-1">Pomodoro, Custom, Flowtime, 40Hz Gamma / Beta / Alpha beats & Brown Noise.</p>
-              <div class="mt-4 text-xs font-bold text-cyan-300">Start Focusing →</div>
-            </button>
-
             <button type="button" onclick="openView('vault')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
-              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-500/20 blur-2xl"></div>
+              <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-indigo-500/20 blur-2xl"></div>
               <div class="flex items-center justify-between">
                 <span class="text-3xl">📚</span>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">MANUAL PDFs</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-200 text-[11px] font-bold">MANUAL PDFs</span>
               </div>
               <h3 class="text-xl font-extrabold text-white mt-4">Formula, Notes & Short Notes</h3>
               <p class="text-xs text-slate-300 mt-1">Upload or link your own Class 11th Physics, Chemistry & Biology PDFs.</p>
-              <div class="mt-4 text-xs font-bold text-emerald-300">Open Vault →</div>
+              <div class="mt-4 text-xs font-bold text-indigo-300">Open Vault →</div>
             </button>
 
-            <button type="button" onclick="openView('guru')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group">
+            <button type="button" onclick="openView('guru')" class="bento-card rounded-3xl p-6 text-left relative overflow-hidden group sm:col-span-2">
               <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-fuchsia-500/20 blur-2xl"></div>
               <div class="flex items-center justify-between">
                 <svg class="w-8 h-8 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -382,10 +431,231 @@
                 </svg>
                 <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-[11px] font-bold">LIVE AI</span>
               </div>
-              <h3 class="text-xl font-extrabold text-white mt-4">Guru AI & Quiz Builder</h3>
-              <p class="text-xs text-slate-300 mt-1">Instant NCERT doubts, formulas, and NEET MCQs for Class 11th PCB.</p>
+              <h3 class="text-xl font-extrabold text-white mt-4">Guru AI — Study Coach, Schedule Planner & Quiz Builder</h3>
+              <p class="text-xs text-slate-300 mt-1">Instant NCERT doubts, formulas, Morning/Night schedules, distraction recovery plans & NEET MCQs.</p>
               <div class="mt-4 text-xs font-bold text-fuchsia-300">Ask Guru AI →</div>
             </button>
+          </div>
+        </section>
+
+        <!-- SCREEN TIME & CUSTOM STUDY SCHEDULES -->
+        <section id="view-schedule" class="app-view hidden view-enter space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold">🗓️ Screen Time & Custom Study Schedules</h2>
+              <p class="text-xs text-slate-400">Set Morning, Afternoon, Evening & Night slots for Mon–Fri or any custom days</p>
+            </div>
+            <button type="button" onclick="openView('hub')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">← Hub</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-panel rounded-2xl p-4 border border-emerald-400/25">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Active Workspace Screen Time</div>
+              <div id="stActiveDisplay" class="mono text-2xl font-extrabold text-emerald-300 mt-1">00:00:00</div>
+              <div class="text-[11px] text-slate-400 mt-1">Tracked while tab is visible</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-cyan-400/25">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Daily Focus Goal</div>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span id="stGoalDisplay" class="mono text-2xl font-extrabold text-cyan-300">6h 00m</span>
+                <select id="stGoalSelect" onchange="updateDailyGoal(this.value)" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-xs text-white">
+                  <option value="240">4h Goal</option>
+                  <option value="360" selected>6h Goal</option>
+                  <option value="480">8h Goal</option>
+                  <option value="600">10h Goal</option>
+                </select>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-2">
+                <div id="stGoalBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4 border border-indigo-400/25">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Scheduled Slots</div>
+              <div id="stSlotCount" class="mono text-2xl font-extrabold text-indigo-300 mt-1">0 Slots</div>
+              <div class="text-[11px] text-slate-400 mt-1">Unlimited custom schedules active</div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4 border border-indigo-400/20">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-white">➕ Create Custom Study Schedule</h3>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="applySchedulePreset('morning')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 text-[11px] font-semibold">🌅 Morning 6–8 AM</button>
+                <button type="button" onclick="applySchedulePreset('afternoon')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 text-[11px] font-semibold">☀️ Afternoon 2–4 PM</button>
+                <button type="button" onclick="applySchedulePreset('evening')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 text-[11px] font-semibold">🌆 Evening 6–8 PM</button>
+                <button type="button" onclick="applySchedulePreset('night')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 text-[11px] font-semibold">🌙 Night 9–11 PM</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <select id="schBlockType" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+                <option value="Morning Study">🌅 Morning Study</option>
+                <option value="Afternoon Study">☀️ Afternoon Study</option>
+                <option value="Evening Study">🌆 Evening Study</option>
+                <option value="Night Study">🌙 Night Study</option>
+              </select>
+              <input id="schTitleInput" type="text" placeholder="Subject / Topic (e.g., Physics Kinematics)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white lg:col-span-2" />
+              <div class="flex items-center gap-1.5">
+                <input id="schStartInput" type="time" value="06:00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-xs text-white mono" />
+                <span class="text-slate-400 text-xs">to</span>
+                <input id="schEndInput" type="time" value="08:00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2.5 text-xs text-white mono" />
+              </div>
+              <button type="button" onclick="addStudySchedule()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:brightness-110 text-xs font-bold text-white">
+                + Add Schedule
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5" id="schDaysGroup">
+                <span class="text-[11px] text-slate-400 font-semibold mr-1">Days:</span>
+                <button type="button" data-day="Mon" onclick="toggleSchDay('Mon')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Mon</button>
+                <button type="button" data-day="Tue" onclick="toggleSchDay('Tue')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Tue</button>
+                <button type="button" data-day="Wed" onclick="toggleSchDay('Wed')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Wed</button>
+                <button type="button" data-day="Thu" onclick="toggleSchDay('Thu')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Thu</button>
+                <button type="button" data-day="Fri" onclick="toggleSchDay('Fri')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Fri</button>
+                <button type="button" data-day="Sat" onclick="toggleSchDay('Sat')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700">Sat</button>
+                <button type="button" data-day="Sun" onclick="toggleSchDay('Sun')" class="sch-day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700">Sun</button>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="selectDaysPreset('mon-fri')" class="text-[11px] text-cyan-300 hover:underline font-semibold">Mon–Fri</button>
+                <span class="text-slate-600">•</span>
+                <button type="button" onclick="selectDaysPreset('everyday')" class="text-[11px] text-emerald-300 hover:underline font-semibold">Every Day</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm font-extrabold">📋 Your Study Schedules</h3>
+            <div id="scheduleCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+        </section>
+
+        <!-- STUDY GROUPS & SHARED FOCUS -->
+        <section id="view-groups" class="app-view hidden view-enter space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold">👥 Study Groups & Focus Rooms</h2>
+              <p class="text-xs text-slate-400">Create a group, share an invite link, search rooms, and study together on a shared focus timer</p>
+            </div>
+            <button type="button" onclick="openView('hub')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">← Hub</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-3 border border-cyan-400/20">
+              <h3 class="text-sm font-extrabold text-white">➕ Create New Study Group</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="grpNameInput" type="text" placeholder="Group Name (e.g., 6AM Mechanics Squad)" class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white" />
+                <select id="grpSlotSelect" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+                  <option>🌅 Morning Slot</option>
+                  <option>☀️ Afternoon Slot</option>
+                  <option>🌆 Evening Slot</option>
+                  <option>🌙 Night Slot</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <input id="grpTopicInput" type="text" placeholder="Current target (e.g., Rotational Motion + 40 MCQs)" class="flex-1 min-w-[200px] bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+                <button type="button" onclick="createStudyGroup()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:brightness-110 text-xs font-bold text-white">
+                  Create & Get Link
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-3 border border-indigo-400/20">
+              <h3 class="text-sm font-extrabold text-white">🔍 Search or Join by Code</h3>
+              <input id="grpSearchInput" type="text" oninput="renderGroups()" placeholder="Search group name, topic, or code..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white" />
+              <div class="flex gap-2">
+                <input id="grpJoinCodeInput" type="text" placeholder="Invite code (e.g., GRP-NEET11)" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white mono uppercase" />
+                <button type="button" onclick="joinGroupByCode()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">Join</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="activeGroupRoom" class="glass-panel rounded-3xl p-5 sm:p-6 border border-emerald-400/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Active Group Focus Room</div>
+                <h3 id="activeGrpTitle" class="text-xl font-extrabold text-white mt-0.5">Class 11th PCB Night Owls</h3>
+                <p id="activeGrpMeta" class="text-xs text-slate-400">Code: GRP-PCB11 • Target: Cell Cycle & NCERT Line-by-Line</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="copyActiveGroupInvite()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold">
+                  🔗 Copy Invite Link
+                </button>
+                <button type="button" onclick="toggleGroupTimer()" id="grpTimerBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-xs font-bold text-white">
+                  ▶ Start Group Session
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-950/80 rounded-2xl p-4 border border-slate-800">
+              <div class="md:col-span-5 text-center md:text-left">
+                <div class="text-[11px] text-slate-400 uppercase font-bold">Shared Group Timer</div>
+                <div id="grpTimerDisplay" class="mono text-4xl font-extrabold text-cyan-300 mt-0.5">50:00</div>
+              </div>
+              <div class="md:col-span-7">
+                <div class="text-[11px] text-slate-400 uppercase font-bold mb-2">Members in Room</div>
+                <div id="grpMembersList" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm font-extrabold">🌐 Study Groups Directory</h3>
+            <div id="groupsCardsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+        </section>
+
+        <!-- BLOCKER RULES, STRICT MODE & THEMES -->
+        <section id="view-shield" class="app-view hidden view-enter space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-2xl font-extrabold">🛡️ Shield Rules, Strict Mode & Themes</h2>
+              <p class="text-xs text-slate-400">Configure distraction rules, strict focus lock, protection preferences & visual themes</p>
+            </div>
+            <button type="button" onclick="openView('hub')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold">← Hub</button>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200">
+            <strong>Note:</strong> In a web browser, these toggles save your active distraction rules, strict focus lock, and workspace theme. Actual OS-level blocking for external apps (YouTube/Instagram), split screen, floating windows, notifications, home screen, or uninstall protection requires a native mobile app.
+          </div>
+
+          <!-- Themes -->
+          <div class="glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-white">🎨 Workspace Themes</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" onclick="applyWorkspaceTheme('aurora')" id="wtheme-aurora" class="wtheme-btn p-3 rounded-2xl bg-slate-950 border border-indigo-400/50 text-left">
+                <div class="text-xs font-bold text-indigo-300">Aurora Cyber</div>
+                <div class="text-[10px] text-slate-400">Indigo & Cyan</div>
+              </button>
+              <button type="button" onclick="applyWorkspaceTheme('emerald')" id="wtheme-emerald" class="wtheme-btn p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
+                <div class="text-xs font-bold text-emerald-300">Deep Emerald</div>
+                <div class="text-[10px] text-slate-400">Calm Focus</div>
+              </button>
+              <button type="button" onclick="applyWorkspaceTheme('sunset')" id="wtheme-sunset" class="wtheme-btn p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
+                <div class="text-xs font-bold text-amber-300">Amber Dusk</div>
+                <div class="text-[10px] text-slate-400">Warm Study</div>
+              </button>
+              <button type="button" onclick="applyWorkspaceTheme('crimson')" id="wtheme-crimson" class="wtheme-btn p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
+                <div class="text-xs font-bold text-rose-300">Crimson Grit</div>
+                <div class="text-[10px] text-slate-400">High Alert</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Distraction & Protection Toggles -->
+          <div class="glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-white">🚫 Distraction & Strict Protection Rules</h3>
+            <div id="shieldRulesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Blocked Sites / Apps Watchlist -->
+          <div class="glass-panel rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-extrabold text-white">🌐 Blocked Sites & Distraction List</h3>
+            <div class="flex gap-2">
+              <input id="blockedSiteInput" type="text" placeholder="Add site or distraction (e.g., instagram.com, youtube.com/shorts)..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <button type="button" onclick="addBlockedSite()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">Add Rule</button>
+            </div>
+            <div id="blockedSitesList" class="flex flex-wrap gap-2 pt-1"></div>
           </div>
         </section>
 
@@ -423,7 +693,7 @@
 
             <div class="relative z-10 grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-slate-950/80 p-4 rounded-2xl border border-slate-800">
               <input id="alarmTimeInput" type="time" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white mono" />
-              <input id="alarmLabelInput" type="text" placeholder="e.g., 5:00 AM Biology NCERT" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white" />
+              <input id="alarmLabelInput" type="text" placeholder="e.g., 6:00 AM Morning Study" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white" />
               <select id="alarmToneSelect" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200">
                 <option value="scifi">🚀 Sci-Fi Pulse</option>
                 <option value="chime">🔔 Crystal Chime</option>
@@ -486,7 +756,7 @@
 
             <div class="flex flex-wrap justify-center gap-2 mt-4">
               <button type="button" onclick="toggleFocusTimer()" id="focusPlayBtn" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 text-sm font-bold text-white">▶ Start</button>
-              <button type="button" onclick="quitEarly()" class="px-4 py-2.5 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">⚠️ Quit (-XP)</button>
+              <button type="button" onclick="attemptStopFocus()" class="px-4 py-2.5 rounded-2xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">⚠️ Stop / Quit</button>
               <button type="button" onclick="completeFocus()" class="px-4 py-2.5 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">✅ Done (+XP)</button>
               <button type="button" onclick="resetFocus()" class="px-3.5 py-2.5 rounded-2xl bg-slate-800 text-xs font-semibold">↺</button>
             </div>
@@ -495,23 +765,23 @@
           <div class="xl:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-bold">🎧 Binaural Beats & Noise</h3>
-                <p class="text-[11px] text-slate-400">Stereo focus frequencies</p>
+                <h3 class="text-sm font-bold">🎧 Science-Backed Binaural & Noise</h3>
+                <p class="text-[11px] text-slate-400">Stereo focus frequencies & rain/brown noise</p>
               </div>
               <button type="button" onclick="stopBeats()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs">Mute</button>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <button type="button" onclick="playBinaural(40)" id="beat-40" class="beat-btn p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
                 <div class="text-xs font-bold text-indigo-300">40Hz Gamma</div>
-                <div class="text-[10px] text-slate-400">Deep Memory</div>
+                <div class="text-[10px] text-slate-400">Deep Memory & Recall</div>
               </button>
               <button type="button" onclick="playBinaural(14)" id="beat-14" class="beat-btn p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
                 <div class="text-xs font-bold text-cyan-300">14Hz Beta</div>
-                <div class="text-[10px] text-slate-400">Active Logic</div>
+                <div class="text-[10px] text-slate-400">Active Problem Solving</div>
               </button>
               <button type="button" onclick="playBinaural(10)" id="beat-10" class="beat-btn p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
                 <div class="text-xs font-bold text-emerald-300">10Hz Alpha</div>
-                <div class="text-[10px] text-slate-400">Calm Recall</div>
+                <div class="text-[10px] text-slate-400">Calm NCERT Reading</div>
               </button>
               <button type="button" onclick="toggleBrown()" id="brownToggle" class="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-left">
                 <div class="text-xs font-bold text-amber-300">🌧️ Brown Noise</div>
@@ -562,10 +832,10 @@
               </span>
               <div class="min-w-0">
                 <h2 class="text-lg sm:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-cyan-300 truncate">
-                  Guru AI — Live Answers & Quiz Generator
+                  Guru AI — Study Coach, Schedule Planner & Quiz Builder
                 </h2>
                 <p class="text-xs text-slate-400 truncate">
-                  Class 11th NEET PCB doubts, quick concepts & practice MCQs.
+                  Class 11th NEET PCB doubts, Morning/Night schedules, distraction control & MCQs.
                 </p>
               </div>
             </div>
@@ -578,20 +848,20 @@
             <div id="guruWelcomeState" class="space-y-3">
               <div class="bg-indigo-500/15 border border-indigo-500/30 rounded-2xl p-3.5 max-w-2xl">
                 <div class="text-[11px] font-bold text-cyan-300 mb-1">Guru AI</div>
-                Ask any Class 11th Physics, Chemistry, or Biology question—or pick a quick starter below.
+                Ask any Class 11th Physics, Chemistry, or Biology question, get a Morning/Afternoon/Evening/Night study timetable, or pick a quick starter below.
               </div>
               <div class="flex flex-wrap gap-2 pt-0.5">
-                <button type="button" onclick="useQuickPrompt('Give 5 Physics MCQs')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
+                <button type="button" onclick="useQuickPrompt('Give 5 Class 11th NEET Physics MCQs with answers')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
                   Give 5 Physics MCQs
                 </button>
-                <button type="button" onclick="useQuickPrompt('Explain Mitosis steps')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
+                <button type="button" onclick="useQuickPrompt('Explain Mitosis stages clearly for Class 11 NEET')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
                   Explain Mitosis steps
                 </button>
-                <button type="button" onclick="useQuickPrompt('Chemistry formula sheet')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
+                <button type="button" onclick="useQuickPrompt('Give key Class 11 Chemistry mole & equilibrium formulas')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
                   Chemistry formula sheet
                 </button>
-                <button type="button" onclick="useQuickPrompt('Today\'s NEET revision plan')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
-                  Today's NEET revision plan
+                <button type="button" onclick="useQuickPrompt('Create a Morning, Afternoon, Evening and Night NEET study schedule with distraction control')" class="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-400/50 text-xs font-semibold text-slate-200 transition">
+                  Morning–Night schedule & focus plan
                 </button>
               </div>
             </div>
@@ -602,34 +872,18 @@
               id="guruPrompt"
               type="text"
               onkeydown="if(event.key==='Enter') askGuruLive()"
-              placeholder="Ask a doubt or request 5 MCQs..."
+              placeholder="Ask a doubt, schedule plan, or request 5 MCQs..."
               class="flex-1 min-w-0 bg-slate-950 border border-slate-700 focus:border-cyan-400 rounded-2xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
             />
             <button
               type="button"
+              id="guruSendBtn"
               onclick="askGuruLive()"
               class="shrink-0 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:brightness-110 text-sm font-bold text-white transition"
             >
               Send 🚀
             </button>
           </div>
-        </section>
-
-        <!-- FRIENDS & IDs -->
-        <section id="view-friends" class="app-view hidden view-enter glass-panel rounded-3xl p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="text-xl font-extrabold">👥 Friends & Study IDs</h2>
-              <p class="text-xs text-slate-400">Your ID: <strong id="friendsIdShow" class="mono text-cyan-300">EDU-11N-1001</strong></p>
-            </div>
-            <button type="button" onclick="openView('hub')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold">← Hub</button>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="fIdInput" type="text" placeholder="Friend ID (e.g., EDU-11N-4021)" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
-            <input id="fNameInput" type="text" placeholder="Friend Name" class="sm:w-48 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
-            <button type="button" onclick="addFriendItem()" class="px-5 py-2.5 rounded-xl bg-cyan-600 text-sm font-bold">+ Add</button>
-          </div>
-          <div id="friendsCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
       </main>
@@ -641,20 +895,26 @@
           <button type="button" onclick="openView('hub')" id="rnav-hub" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-600 text-white whitespace-nowrap">
             <span>🏠</span><span>Command Hub</span>
           </button>
-          <button type="button" onclick="openView('alarm')" id="rnav-alarm" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
-            <span>⏰</span><span>Smart Alarm</span>
+          <button type="button" onclick="openView('schedule')" id="rnav-schedule" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
+            <span>🗓️</span><span>Schedule & Time</span>
           </button>
           <button type="button" onclick="openView('focus')" id="rnav-focus" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
             <span>⏱️</span><span>Focus Timer</span>
+          </button>
+          <button type="button" onclick="openView('groups')" id="rnav-groups" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
+            <span>👥</span><span>Study Groups</span>
+          </button>
+          <button type="button" onclick="openView('shield')" id="rnav-shield" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
+            <span>🛡️</span><span>Shield & Themes</span>
+          </button>
+          <button type="button" onclick="openView('alarm')" id="rnav-alarm" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
+            <span>⏰</span><span>Smart Alarm</span>
           </button>
           <button type="button" onclick="openView('vault')" id="rnav-vault" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
             <span>📚</span><span>PDF Vault</span>
           </button>
           <button type="button" onclick="openView('guru')" id="rnav-guru" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
             <span>✨</span><span>Guru AI</span>
-          </button>
-          <button type="button" onclick="openView('friends')" id="rnav-friends" class="rnav-btn shrink-0 lg:w-full flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-3 rounded-xl lg:rounded-2xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-slate-800/80 whitespace-nowrap">
-            <span>👥</span><span>Friends</span>
           </button>
         </div>
       </aside>
@@ -719,17 +979,112 @@
       setTimeout(dismissDoomLoader, 2400);
     })();
 
-    const STORE_KEY = 'edubase_pcb_cmd_os_v1';
+    const STORE_KEY = 'edubase_pcb_cmd_os_v3';
+    const defaultGroups = [
+      {
+        id: 'grp-1',
+        code: 'GRP-PCB11',
+        name: 'Class 11th PCB Night Owls',
+        slot: '🌙 Night Slot',
+        topic: 'Cell Cycle & Biomolecules Revision',
+        members: ['You', 'Aarav', 'Riya', 'Kabir'],
+        active: true
+      },
+      {
+        id: 'grp-2',
+        code: 'GRP-MOR6AM',
+        name: '6 AM Physics & Mole Squad',
+        slot: '🌅 Morning Slot',
+        topic: 'Kinematics & Stoichiometry Numericals',
+        members: ['You', 'Ananya', 'Dev'],
+        active: false
+      }
+    ];
+
+    const defaultSchedules = [
+      {
+        id: 'sch-1',
+        blockType: 'Morning Study',
+        title: 'Physics / NCERT Revision',
+        start: '06:00',
+        end: '08:00',
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        enabled: true
+      },
+      {
+        id: 'sch-2',
+        blockType: 'Afternoon Study',
+        title: 'Chemistry Numericals & Practice',
+        start: '14:00',
+        end: '16:00',
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        enabled: true
+      },
+      {
+        id: 'sch-3',
+        blockType: 'Evening Study',
+        title: 'Biology NCERT & Diagram Drill',
+        start: '18:00',
+        end: '20:00',
+        days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+        enabled: true
+      }
+    ];
+
+    const defaultShieldRules = {
+      strictFocusLock: true,
+      blockShortsReels: true,
+      ytStudyMode: true,
+      ytHomeFeedBlock: true,
+      browserStudyMode: true,
+      blockAdultDistracting: true,
+      blockNotificationsPref: true,
+      blockSplitScreenPref: true,
+      blockFloatingWindowPref: true,
+      blockHomeScreenPref: false,
+      uninstallProtectionPref: true
+    };
+
+    const SHIELD_RULE_META = [
+      { key: 'strictFocusLock', label: 'Strict Focus Mode Lock', desc: 'Confirm/penalize stopping mid-session' },
+      { key: 'blockShortsReels', label: 'Block Shorts & Reels Rule', desc: 'Short-form video distraction guard' },
+      { key: 'ytStudyMode', label: 'YouTube Study Mode', desc: 'Keep video sessions study-focused' },
+      { key: 'ytHomeFeedBlock', label: 'Block YouTube Home Feed', desc: 'Avoid distracting recommendation feed' },
+      { key: 'browserStudyMode', label: 'Browser Study Mode', desc: 'Study-only browsing preference' },
+      { key: 'blockAdultDistracting', label: 'Block Distracting & Adult Sites', desc: 'High-distraction site filter rule' },
+      { key: 'blockNotificationsPref', label: 'Block Notifications Rule', desc: 'Silence alerts during study slots' },
+      { key: 'blockSplitScreenPref', label: 'No Split Screen Rule', desc: 'Prevent multitasking split view' },
+      { key: 'blockFloatingWindowPref', label: 'No Floating Window Rule', desc: 'Block floating pop-up windows' },
+      { key: 'blockHomeScreenPref', label: 'Home Screen Focus Rule', desc: 'Lock to study view during focus' },
+      { key: 'uninstallProtectionPref', label: 'Uninstall Protection Rule', desc: 'Accountability guard preference' }
+    ];
+
     const state = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
       name: '',
       id: 'EDU-11N-' + Math.floor(1000 + Math.random() * 9000),
       xp: 0,
       streak: 1,
       sfx: true,
+      workspaceTheme: 'aurora',
+      screenTimeSec: 0,
+      dailyGoalMin: 360,
+      schedules: defaultSchedules,
+      groups: defaultGroups,
+      activeGroupId: 'grp-1',
+      shieldRules: defaultShieldRules,
+      blockedSites: ['instagram.com', 'youtube.com/shorts', 'reddit.com'],
       alarms: [],
-      vault: [],
-      friends: []
+      vault: []
     };
+
+    if (!Array.isArray(state.schedules)) state.schedules = defaultSchedules;
+    if (!Array.isArray(state.groups) || !state.groups.length) state.groups = defaultGroups;
+    if (!state.activeGroupId) state.activeGroupId = state.groups[0].id;
+    state.shieldRules = Object.assign({}, defaultShieldRules, state.shieldRules || {});
+    if (!Array.isArray(state.blockedSites)) state.blockedSites = ['instagram.com', 'youtube.com/shorts'];
+    if (!state.workspaceTheme) state.workspaceTheme = 'aurora';
+    if (typeof state.screenTimeSec !== 'number') state.screenTimeSec = 0;
+    if (typeof state.dailyGoalMin !== 'number') state.dailyGoalMin = 360;
 
     function persist() {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
@@ -742,6 +1097,13 @@
       bar.classList.remove('hidden');
       clearTimeout(window._toastT);
       window._toastT = setTimeout(() => bar.classList.add('hidden'), 2600);
+    }
+
+    function formatHMS(totalSec) {
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
     }
 
     let audioCtx = null;
@@ -812,6 +1174,42 @@
       document.getElementById('mainApp').classList.remove('hidden');
     }
 
+    function syncScreenTimeUI() {
+      const hms = formatHMS(state.screenTimeSec);
+      const hEl = document.getElementById('headerScreenTime');
+      const hubEl = document.getElementById('hubScreenTime');
+      const popEl = document.getElementById('popScreenTime');
+      const stEl = document.getElementById('stActiveDisplay');
+      const goalSelect = document.getElementById('stGoalSelect');
+      const goalDisp = document.getElementById('stGoalDisplay');
+      const goalBar = document.getElementById('stGoalBar');
+      const slotCount = document.getElementById('stSlotCount');
+
+      if (hEl) hEl.textContent = hms;
+      if (hubEl) hubEl.textContent = hms;
+      if (popEl) popEl.textContent = hms;
+      if (stEl) stEl.textContent = hms;
+      if (goalSelect) goalSelect.value = String(state.dailyGoalMin);
+      if (goalDisp) {
+        const gh = Math.floor(state.dailyGoalMin / 60);
+        const gm = state.dailyGoalMin % 60;
+        goalDisp.textContent = `${gh}h ${String(gm).padStart(2, '0')}m`;
+      }
+      if (goalBar) {
+        const pct = Math.min(100, (state.screenTimeSec / (state.dailyGoalMin * 60)) * 100);
+        goalBar.style.width = `${pct}%`;
+      }
+      if (slotCount) slotCount.textContent = `${state.schedules.length} Slots`;
+    }
+
+    function updateDailyGoal(val) {
+      tapSfx();
+      state.dailyGoalMin = parseInt(val, 10) || 360;
+      persist();
+      syncScreenTimeUI();
+      showToast('Daily goal updated');
+    }
+
     function syncHud() {
       const displayName = state.name || 'Student';
       document.getElementById('entryIdText').textContent = state.id;
@@ -819,7 +1217,6 @@
       document.getElementById('popUserName').textContent = displayName;
       document.getElementById('avatarInitial').textContent = displayName.charAt(0).toUpperCase() || 'S';
       document.getElementById('topUserId').textContent = state.id;
-      document.getElementById('friendsIdShow').textContent = state.id;
       document.getElementById('xpText').textContent = `${state.xp} XP`;
       document.getElementById('popXpText').textContent = `${state.xp} XP`;
       document.getElementById('streakLabel').textContent = `🔥 ${state.streak}d`;
@@ -827,6 +1224,7 @@
       document.getElementById('xpBar').style.width = `${pct}%`;
       const rank = state.xp >= 1500 ? '🏆 NEET Ranker' : state.xp >= 700 ? '⚡ Topper Track' : state.xp >= 250 ? '📘 Concept Builder' : '🌱 NCERT Starter';
       document.getElementById('rankLabel').textContent = rank;
+      syncScreenTimeUI();
     }
 
     function openView(id) {
@@ -842,6 +1240,378 @@
       }
     }
 
+    /* THEMES & SHIELD RULES */
+    const WORKSPACE_THEMES = {
+      aurora: 'radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.28), transparent 42%), radial-gradient(circle at 88% 22%, rgba(6, 182, 212, 0.24), transparent 40%), radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.18), transparent 46%), #050814',
+      emerald: 'radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.30), transparent 45%), radial-gradient(circle at 85% 25%, rgba(20, 184, 166, 0.24), transparent 42%), radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.16), transparent 48%), #04100d',
+      sunset: 'radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.26), transparent 45%), radial-gradient(circle at 85% 25%, rgba(249, 115, 22, 0.22), transparent 42%), radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.16), transparent 48%), #110906',
+      crimson: 'radial-gradient(circle at 15% 20%, rgba(244, 63, 94, 0.26), transparent 45%), radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.22), transparent 42%), radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.16), transparent 48%), #120509'
+    };
+
+    function applyWorkspaceTheme(name) {
+      tapSfx();
+      state.workspaceTheme = WORKSPACE_THEMES[name] ? name : 'aurora';
+      const bg = document.getElementById('auroraBg');
+      if (bg) bg.style.background = WORKSPACE_THEMES[state.workspaceTheme];
+      document.querySelectorAll('.wtheme-btn').forEach(btn => {
+        btn.classList.remove('border-indigo-400/50', 'border-emerald-400/50', 'border-amber-400/50', 'border-rose-400/50');
+        btn.classList.add('border-slate-800');
+      });
+      const active = document.getElementById(`wtheme-${state.workspaceTheme}`);
+      if (active) {
+        active.classList.remove('border-slate-800');
+        active.classList.add('border-cyan-400/60');
+      }
+      persist();
+      showToast(`Theme applied: ${state.workspaceTheme}`);
+    }
+
+    function renderShieldRules() {
+      const grid = document.getElementById('shieldRulesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      SHIELD_RULE_META.forEach(item => {
+        const isOn = Boolean(state.shieldRules[item.key]);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3.5 rounded-2xl bg-slate-950/85 border ${isOn ? 'border-emerald-400/45' : 'border-slate-800'} flex items-center justify-between gap-3 text-left transition`;
+        btn.innerHTML = `
+          <div>
+            <div class="text-xs font-bold text-white">${item.label}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${item.desc}</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${isOn ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-slate-800 text-slate-400'}">${isOn ? 'ON' : 'OFF'}</span>
+        `;
+        btn.onclick = () => {
+          tapSfx();
+          state.shieldRules[item.key] = !state.shieldRules[item.key];
+          persist();
+          renderShieldRules();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function addBlockedSite() {
+      tapSfx();
+      const inp = document.getElementById('blockedSiteInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (!state.blockedSites.includes(val)) {
+        state.blockedSites.unshift(val);
+        persist();
+        renderBlockedSites();
+        showToast(`Added rule: ${val}`);
+      }
+      inp.value = '';
+    }
+
+    function renderBlockedSites() {
+      const box = document.getElementById('blockedSitesList');
+      if (!box) return;
+      box.innerHTML = '';
+      if (!state.blockedSites.length) {
+        box.innerHTML = '<span class="text-xs text-slate-400">No sites added yet.</span>';
+        return;
+      }
+      state.blockedSites.forEach((site, idx) => {
+        const tag = document.createElement('span');
+        tag.className = 'inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-xs font-semibold text-rose-200';
+        tag.innerHTML = `<span>${site}</span><button type="button" class="text-rose-300 hover:text-white font-bold">×</button>`;
+        tag.querySelector('button').onclick = () => {
+          tapSfx();
+          state.blockedSites.splice(idx, 1);
+          persist();
+          renderBlockedSites();
+        };
+        box.appendChild(tag);
+      });
+    }
+
+    /* SCHEDULE BUILDER */
+    let selectedDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+
+    function paintDayButtons() {
+      document.querySelectorAll('.sch-day-btn').forEach(btn => {
+        const d = btn.getAttribute('data-day');
+        const active = selectedDays.includes(d);
+        btn.className = active
+          ? 'sch-day-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white'
+          : 'sch-day-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-400 border border-slate-700';
+      });
+    }
+
+    function toggleSchDay(day) {
+      tapSfx();
+      if (selectedDays.includes(day)) {
+        if (selectedDays.length === 1) { showToast('At least 1 day required'); return; }
+        selectedDays = selectedDays.filter(d => d !== day);
+      } else {
+        selectedDays.push(day);
+      }
+      paintDayButtons();
+    }
+
+    function selectDaysPreset(type) {
+      tapSfx();
+      selectedDays = type === 'everyday'
+        ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+        : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+      paintDayButtons();
+    }
+
+    function applySchedulePreset(kind) {
+      tapSfx();
+      const map = {
+        morning: { block: 'Morning Study', start: '06:00', end: '08:00', title: 'Morning NCERT & Physics' },
+        afternoon: { block: 'Afternoon Study', start: '14:00', end: '16:00', title: 'Afternoon Chemistry & MCQs' },
+        evening: { block: 'Evening Study', start: '18:00', end: '20:00', title: 'Evening Biology & Notes' },
+        night: { block: 'Night Study', start: '21:00', end: '23:00', title: 'Night Backlog & Formula Drill' }
+      };
+      const p = map[kind];
+      if (!p) return;
+      document.getElementById('schBlockType').value = p.block;
+      document.getElementById('schStartInput').value = p.start;
+      document.getElementById('schEndInput').value = p.end;
+      if (!document.getElementById('schTitleInput').value.trim()) {
+        document.getElementById('schTitleInput').value = p.title;
+      }
+    }
+
+    function addStudySchedule() {
+      tapSfx();
+      const blockType = document.getElementById('schBlockType').value;
+      const title = document.getElementById('schTitleInput').value.trim() || `${blockType} Session`;
+      const start = document.getElementById('schStartInput').value || '06:00';
+      const end = document.getElementById('schEndInput').value || '08:00';
+      state.schedules.unshift({
+        id: 'sch-' + Date.now(),
+        blockType,
+        title,
+        start,
+        end,
+        days: [...selectedDays],
+        enabled: true
+      });
+      document.getElementById('schTitleInput').value = '';
+      persist();
+      renderSchedules();
+      showToast('Study schedule added');
+    }
+
+    function startFocusFromSchedule(sch) {
+      tapSfx();
+      document.getElementById('focusTopic').value = `${sch.blockType}: ${sch.title}`;
+      openView('focus');
+      showToast(`Loaded "${sch.title}" into Focus Timer`);
+    }
+
+    function renderSchedules() {
+      const box = document.getElementById('scheduleCardsList');
+      if (!box) return;
+      box.innerHTML = '';
+      if (!state.schedules.length) {
+        box.innerHTML = '<div class="text-xs text-slate-400 col-span-full">No study schedules created yet. Add Morning, Afternoon, Evening, or Night slots above.</div>';
+        return;
+      }
+      state.schedules.forEach((sch, idx) => {
+        const div = document.createElement('div');
+        div.className = `p-4 rounded-2xl bg-slate-950/85 border ${sch.enabled ? 'border-indigo-400/25' : 'border-slate-800 opacity-60'} space-y-2.5`;
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">${sch.blockType}</span>
+              <div class="text-sm font-extrabold text-white mt-0.5">${sch.title}</div>
+            </div>
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-900 text-emerald-300 border border-slate-700">${sch.start} – ${sch.end}</span>
+          </div>
+          <div class="text-[11px] text-slate-400">Days: <strong class="text-slate-200">${(sch.days || []).join(', ')}</strong></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-600 text-white text-xs font-bold">▶ Focus Now</button>
+            <div class="flex gap-1.5">
+              <button type="button" class="toggle-sch px-2.5 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold">${sch.enabled ? 'Active' : 'Paused'}</button>
+              <button type="button" class="del-sch px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold">Delete</button>
+            </div>
+          </div>
+        `;
+        div.querySelector('button').onclick = () => startFocusFromSchedule(sch);
+        div.querySelector('.toggle-sch').onclick = () => {
+          tapSfx();
+          sch.enabled = !sch.enabled;
+          persist();
+          renderSchedules();
+        };
+        div.querySelector('.del-sch').onclick = () => {
+          tapSfx();
+          state.schedules.splice(idx, 1);
+          persist();
+          renderSchedules();
+        };
+        box.appendChild(div);
+      });
+    }
+
+    /* STUDY GROUPS & SHARED FOCUS */
+    let grpTimerSec = 50 * 60;
+    let grpTimerInt = null;
+
+    function renderGrpTimer() {
+      const m = String(Math.floor(grpTimerSec / 60)).padStart(2, '0');
+      const s = String(grpTimerSec % 60).padStart(2, '0');
+      const el = document.getElementById('grpTimerDisplay');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+
+    function toggleGroupTimer() {
+      tapSfx();
+      const btn = document.getElementById('grpTimerBtn');
+      if (grpTimerInt) {
+        clearInterval(grpTimerInt);
+        grpTimerInt = null;
+        btn.textContent = '▶ Start Group Session';
+        return;
+      }
+      btn.textContent = '⏸ Pause Group Session';
+      grpTimerInt = setInterval(() => {
+        if (grpTimerSec > 0) {
+          grpTimerSec -= 1;
+          renderGrpTimer();
+        } else {
+          clearInterval(grpTimerInt);
+          grpTimerInt = null;
+          state.xp += 75;
+          persist();
+          btn.textContent = '▶ Start Group Session';
+          showToast('🎉 Group session complete! +75 XP');
+        }
+      }, 1000);
+    }
+
+    function setActiveGroup(id) {
+      tapSfx();
+      state.activeGroupId = id;
+      persist();
+      renderActiveGroup();
+      renderGroups();
+    }
+
+    function renderActiveGroup() {
+      const grp = state.groups.find(g => g.id === state.activeGroupId) || state.groups[0];
+      if (!grp) return;
+      document.getElementById('activeGrpTitle').textContent = `${grp.slot} • ${grp.name}`;
+      document.getElementById('activeGrpMeta').textContent = `Code: ${grp.code} • Target: ${grp.topic || 'Focused PCB Study'}`;
+      const membersBox = document.getElementById('grpMembersList');
+      membersBox.innerHTML = '';
+      (grp.members || ['You']).forEach(m => {
+        const chip = document.createElement('span');
+        chip.className = 'px-3 py-1 rounded-full bg-slate-900 border border-emerald-400/30 text-xs font-bold text-emerald-200';
+        chip.textContent = `🟢 ${m}`;
+        membersBox.appendChild(chip);
+      });
+    }
+
+    function copyActiveGroupInvite() {
+      tapSfx();
+      const grp = state.groups.find(g => g.id === state.activeGroupId) || state.groups[0];
+      if (!grp) return;
+      const inviteText = `Join my EduBase PCB Study Group "${grp.name}" with code ${grp.code} — ${window.location.href}`;
+      navigator.clipboard?.writeText(inviteText);
+      showToast(`Invite copied for ${grp.code}`);
+    }
+
+    function createStudyGroup() {
+      tapSfx();
+      const name = document.getElementById('grpNameInput').value.trim();
+      if (!name) { showToast('Enter a group name first'); return; }
+      const slot = document.getElementById('grpSlotSelect').value;
+      const topic = document.getElementById('grpTopicInput').value.trim() || 'Class 11th NEET Focus Sprint';
+      const code = 'GRP-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+      const newGrp = {
+        id: 'grp-' + Date.now(),
+        code,
+        name,
+        slot,
+        topic,
+        members: [state.name || 'You'],
+        active: true
+      };
+      state.groups.unshift(newGrp);
+      state.activeGroupId = newGrp.id;
+      document.getElementById('grpNameInput').value = '';
+      document.getElementById('grpTopicInput').value = '';
+      persist();
+      renderActiveGroup();
+      renderGroups();
+      copyActiveGroupInvite();
+    }
+
+    function joinGroupByCode() {
+      tapSfx();
+      const code = document.getElementById('grpJoinCodeInput').value.trim().toUpperCase();
+      if (!code) { showToast('Enter a group invite code'); return; }
+      let existing = state.groups.find(g => g.code.toUpperCase() === code);
+      const userLabel = state.name || 'You';
+      if (!existing) {
+        existing = {
+          id: 'grp-' + Date.now(),
+          code,
+          name: `Study Room (${code})`,
+          slot: '⚡ Custom Slot',
+          topic: 'Joined via Invite Code',
+          members: [userLabel, 'Focus Partner'],
+          active: true
+        };
+        state.groups.unshift(existing);
+      } else if (!existing.members.includes(userLabel)) {
+        existing.members.push(userLabel);
+      }
+      state.activeGroupId = existing.id;
+      document.getElementById('grpJoinCodeInput').value = '';
+      persist();
+      renderActiveGroup();
+      renderGroups();
+      showToast(`Joined ${existing.name}`);
+    }
+
+    function renderGroups() {
+      const box = document.getElementById('groupsCardsList');
+      if (!box) return;
+      const query = (document.getElementById('grpSearchInput')?.value || '').trim().toLowerCase();
+      const filtered = state.groups.filter(g =>
+        !query ||
+        g.name.toLowerCase().includes(query) ||
+        g.code.toLowerCase().includes(query) ||
+        (g.topic || '').toLowerCase().includes(query)
+      );
+      box.innerHTML = '';
+      if (!filtered.length) {
+        box.innerHTML = '<div class="text-xs text-slate-400 col-span-full">No matching study groups found.</div>';
+        return;
+      }
+      filtered.forEach(g => {
+        const isCurrent = g.id === state.activeGroupId;
+        const div = document.createElement('div');
+        div.className = `p-4 rounded-2xl bg-slate-950/85 border ${isCurrent ? 'border-cyan-400/50' : 'border-slate-800'} space-y-2.5`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-cyan-300">${g.slot}</span>
+            <span class="mono text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700">${g.code}</span>
+          </div>
+          <div class="text-sm font-extrabold text-white">${g.name}</div>
+          <div class="text-xs text-slate-400">${g.topic || 'Focused Study Session'}</div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] text-emerald-300 font-semibold">${(g.members || []).length} members</span>
+            <button type="button" class="px-3 py-1.5 rounded-xl ${isCurrent ? 'bg-emerald-600/30 text-emerald-200 border border-emerald-400/40' : 'bg-indigo-600 text-white'} text-xs font-bold">
+              ${isCurrent ? 'Active Room' : 'Enter Room'}
+            </button>
+          </div>
+        `;
+        div.querySelector('button').onclick = () => setActiveGroup(g.id);
+        box.appendChild(div);
+      });
+    }
+
+    /* ALARM STUDIO */
     const themes = {
       indigo: { name: 'Cyber Indigo Wave', grad: 'radial-gradient(circle at 50% 45%, #6366f1, #06b6d4 45%, transparent 72%)', ring: 'border-cyan-400/50' },
       sunset: { name: 'Sunset Amber Pulse', grad: 'radial-gradient(circle at 50% 45%, #f59e0b, #ec4899 45%, transparent 72%)', ring: 'border-amber-400/50' },
@@ -962,6 +1732,7 @@
       showToast(`Snoozed to ${t}`);
     }
 
+    /* FOCUS TIMER & STRICT MODE */
     let timerMode = 'pomodoro';
     let focusTotal = 25 * 60;
     let focusSec = 25 * 60;
@@ -1008,12 +1779,16 @@
       tapSfx();
       const btn = document.getElementById('focusPlayBtn');
       if (focusInt) {
+        if (state.shieldRules.strictFocusLock) {
+          showToast('🔒 Strict Focus Mode active! Stay focused or use Stop / Quit.');
+          return;
+        }
         clearInterval(focusInt);
         focusInt = null;
         btn.textContent = '▶ Resume';
         return;
       }
-      btn.textContent = '⏸ Pause';
+      btn.textContent = state.shieldRules.strictFocusLock ? '🔒 Strict Running' : '⏸ Pause';
       focusInt = setInterval(() => {
         if (timerMode === 'flowtime') {
           focusSec += 1;
@@ -1023,6 +1798,18 @@
         }
         renderFocus();
       }, 1000);
+    }
+
+    function attemptStopFocus() {
+      if (!focusInt && focusSec === focusTotal) return;
+      if (state.shieldRules.strictFocusLock) {
+        const ok = confirm('Strict Mode is ON: Stopping early applies a -25 XP penalty. Still stop focusing?');
+        if (!ok) {
+          showToast('💪 Stay strict! Session continues.');
+          return;
+        }
+      }
+      quitEarly();
     }
 
     function quitEarly() {
@@ -1055,11 +1842,12 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && focusInt) {
+      if (document.hidden && focusInt && state.shieldRules.strictFocusLock) {
         quitEarly();
       }
     });
 
+    /* BINAURAL & BROWN NOISE */
     let beatNodes = null;
     let beatGain = null;
     let brownSrc = null;
@@ -1123,6 +1911,7 @@
       if (beatGain) beatGain.gain.value = parseFloat(document.getElementById('beatVol').value || '0.25') * 0.2;
     }
 
+    /* PDF VAULT */
     function saveVaultItem() {
       tapSfx();
       const sub = document.getElementById('vSub').value;
@@ -1165,34 +1954,7 @@
       });
     }
 
-    function addFriendItem() {
-      tapSfx();
-      const id = document.getElementById('fIdInput').value.trim();
-      const name = document.getElementById('fNameInput').value.trim();
-      if (!id || !name) { showToast('Enter both Friend ID and Name'); return; }
-      state.friends.unshift({ id, name });
-      document.getElementById('fIdInput').value = '';
-      document.getElementById('fNameInput').value = '';
-      persist();
-      renderFriends();
-    }
-
-    function renderFriends() {
-      const box = document.getElementById('friendsCards');
-      box.innerHTML = '';
-      if (!state.friends.length) {
-        box.innerHTML = '<div class="text-xs text-slate-400 col-span-full">No study friends added yet.</div>';
-        return;
-      }
-      state.friends.forEach((f, idx) => {
-        const div = document.createElement('div');
-        div.className = 'p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between';
-        div.innerHTML = `<div><div class="text-sm font-bold text-white">${f.name}</div><div class="mono text-xs text-cyan-300">${f.id}</div></div><button type="button" class="px-3 py-1 rounded-lg bg-slate-800 text-xs">Remove</button>`;
-        div.querySelector('button').onclick = () => { tapSfx(); state.friends.splice(idx, 1); persist(); renderFriends(); };
-        box.appendChild(div);
-      });
-    }
-
+    /* GURU AI */
     function useQuickPrompt(promptText) {
       tapSfx();
       const inp = document.getElementById('guruPrompt');
@@ -1221,32 +1983,68 @@
       return body;
     }
 
+    function formatGuruText(rawText) {
+      const escaped = String(rawText || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      return escaped
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-cyan-200 font-bold">$1</strong>')
+        .replace(/\$([^$\n]+)\$/g, '<span class="mono px-1.5 py-0.5 rounded bg-slate-900 border border-indigo-400/30 text-emerald-300 text-xs">$1</span>');
+    }
+
     async function askGuruLive() {
       tapSfx();
       const inp = document.getElementById('guruPrompt');
+      const btn = document.getElementById('guruSendBtn');
       const q = inp.value.trim();
       if (!q) return;
 
       inp.value = '';
+      if (btn) btn.disabled = true;
       addGuruBubble('You', q, true);
       const replyBody = addGuruBubble('Guru AI', 'Thinking...', false);
+
+      const scheduleSummary = state.schedules
+        .filter(s => s.enabled)
+        .map(s => `${s.blockType} (${s.start}-${s.end}, ${s.days.join(',')}): ${s.title}`)
+        .join(' | ');
 
       try {
         const res = await fetch('/.netlify/functions/guru', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: q })
+          body: JSON.stringify({
+            prompt: q,
+            context: {
+              studentName: state.name || 'Class 11 NEET Aspirant',
+              screenTimeSec: state.screenTimeSec,
+              schedules: scheduleSummary
+            }
+          })
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          replyBody.textContent = data.error || 'Could not get response from Guru AI.';
+          replyBody.textContent = data.error || `Guru AI request failed (HTTP ${res.status}). Check Netlify function logs/env key.`;
           return;
         }
-        replyBody.textContent = data.reply || 'No response received.';
+        const answer = data.reply || data.response || data.text || '';
+        if (!answer) {
+          replyBody.textContent = 'Guru AI returned an empty response.';
+          return;
+        }
+        replyBody.innerHTML = formatGuruText(answer);
       } catch (_) {
-        replyBody.textContent = 'Network error while reaching Guru AI.';
+        replyBody.textContent = 'Network error while reaching /.netlify/functions/guru.';
+      } finally {
+        if (btn) btn.disabled = false;
       }
     }
+
+    /* CLOCK, SCREEN TIME & SCHEDULE/ALARM TICK */
+    const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    let lastScheduleStamp = '';
 
     setInterval(() => {
       const now = new Date();
@@ -1259,6 +2057,14 @@
       if (hClock) hClock.textContent = full;
       if (sClock) sClock.textContent = full;
 
+      if (!document.hidden && !document.getElementById('mainApp')?.classList.contains('hidden')) {
+        state.screenTimeSec += 1;
+        if (state.screenTimeSec % 10 === 0) {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        }
+        syncScreenTimeUI();
+      }
+
       const cur = `${hh}:${mm}`;
       const stamp = `${now.toDateString()} ${cur}`;
       state.alarms.forEach(a => {
@@ -1268,12 +2074,28 @@
           triggerAlarmModal(a.label, a.mode, a.tone);
         }
       });
+
+      if (stamp !== lastScheduleStamp) {
+        const todayName = DAY_NAMES[now.getDay()];
+        const matched = state.schedules.find(sch => sch.enabled && sch.start === cur && (sch.days || []).includes(todayName));
+        if (matched) {
+          lastScheduleStamp = stamp;
+          showToast(`🗓️ ${matched.blockType} started: ${matched.title}`);
+        }
+      }
     }, 1000);
 
+    applyWorkspaceTheme(state.workspaceTheme);
+    renderShieldRules();
+    renderBlockedSites();
+    paintDayButtons();
     syncHud();
+    renderSchedules();
+    renderActiveGroup();
+    renderGroups();
+    renderGrpTimer();
     renderAlarms();
     renderVault();
-    renderFriends();
     renderFocus();
     if (state.name) {
       document.getElementById('entryNameInput').value = state.name;
